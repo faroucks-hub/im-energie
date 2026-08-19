@@ -1,13 +1,15 @@
 @import url("core/variables.css");@import url("core/base.css");@import url("components/nav.css");@import url("components/shared.css");@import url("components/footer.css");@import url("core/animations.css");@import url("core/responsive.css");@import url("components/search-compact.css");
 
 /* V388 production guard: neutralise common overlay/stacking conflicts without changing visual identity */
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 img,video,iframe{max-width:100%;height:auto}
 .ime-topbar,.ime-nav,.site-header,header{isolation:isolate}
 .ime-nav-dropdown,.ime-nav-menu,.footer-social,.contact-v116-form,.product-card,.catalogue-card{isolation:isolate}
 .ime-nav-dropdown-menu,.dropdown-menu{z-index:9000}
 .lancinet-widget,.lancinet-root,.lancinet-bubble{z-index:99999}
 [data-ime-lead-status],.ime-message-char-counter{color:#fff!important}
+
+/* V586 — navigation persistante : overflow-x:clip préserve le sticky sur toutes les pages */
 
 /* V396 — header/topbar spacing fix
    Topbar remains in the document flow; no body compensation gap. */
