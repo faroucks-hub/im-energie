@@ -1,0 +1,83 @@
+.v44-featured-image .v44-proj-dots {
+  z-index: 3;
+}
+
+.ime-project-gallery-controls {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 999px;
+  background: rgba(3, 27, 78, .62);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+.ime-project-gallery-controls button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.ime-project-gallery-controls button:hover,
+.ime-project-gallery-controls button:focus-visible {
+  background: #d99a13;
+  color: #031b4e;
+  outline: none;
+}
+
+.ime-project-gallery-controls span {
+  min-width: 48px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.ime-project-gallery-dots {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 17px;
+  display: flex;
+  gap: 7px;
+  transform: translateX(-50%);
+}
+
+.ime-project-gallery-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .58);
+  cursor: pointer;
+}
+
+.ime-project-gallery-dot.active {
+  background: #d99a13;
+  box-shadow: 0 0 0 3px rgba(217, 154, 19, .22);
+}
+
+@media (max-width: 720px) {
+  .ime-project-gallery-controls {
+    top: 12px;
+    left: 12px;
+  }
+
+  .ime-project-gallery-controls button {
+    width: 32px;
+    height: 32px;
+  }
+}

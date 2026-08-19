@@ -1,0 +1,16 @@
+@media (max-width:1020px){.ime-header-actions{gap:8px}.ime-lang-switch{display:none}.ime-quote-btn{padding:0 12px}}@media (max-width:980px){.navin{padding:12px 20px}.brand img{width:190px}.mobile-toggle{display:block}.menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;padding:20px;background:#fff;box-shadow:var(--shadow)}.cta-nav{display:none}h1{font-size:44px}}@media (max-width:900px){.ime-premium-footer-top{align-items:flex-start}.ime-premium-footer-links{grid-template-columns:1fr 1fr}}@media (max-width:760px){body{padding-top:0}.ime-header-actions{position:absolute;right:58px;top:50%;transform:translateY(-50%)}.ime-quote-btn{display:none}.ime-global-search-panel{margin-top:54px}.ime-topbar{justify-content:center}.ime-topbar-geo{display:none}}@media (max-width:680px){.ime-dropdown-menu{left:0;width:290px;transform:translateY(8px)}.ime-nav-dropdown:hover .ime-dropdown-menu,.ime-nav-dropdown:focus-within .ime-dropdown-menu,.ime-nav-dropdown.ime-open .ime-dropdown-menu{transform:translateY(0)}}@media (max-width:620px){.ime-premium-footer{padding:38px 24px 22px}.ime-premium-footer-top{flex-direction:column}.ime-premium-footer-links{grid-template-columns:1fr;gap:22px}.ime-premium-footer-bottom{flex-direction:column;align-items:flex-start}}
+
+/* V544.1 — navigation mobile commune à toutes les pages */
+@media (max-width:980px){
+  .navin{position:relative}
+  body.menu-open{overflow:hidden}
+  body.menu-open .menu{display:flex!important}
+  .menu{top:100%!important;z-index:50050;gap:0!important;max-height:calc(100vh - var(--ime-topbar-height,32px) - 68px);overflow-y:auto;border-top:1px solid #e7ebf1}
+  .menu>a,.menu>.ime-nav-dropdown{width:100%}
+  .menu>a,.ime-nav-dropdown>a{display:block;padding:13px 4px}
+  .menu a.active::after{display:none}
+  .ime-nav-dropdown{display:block!important;padding:0!important}
+  .ime-dropdown-menu{position:static!important;display:none!important;width:100%!important;max-width:none!important;margin:2px 0 8px!important;padding:6px!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;border-radius:12px!important;box-shadow:none!important;background:#f5f7fa!important}
+  .ime-nav-dropdown.ime-open .ime-dropdown-menu{display:block!important;transform:none!important}
+  .ime-dropdown-menu a{padding:11px 12px!important}
+}

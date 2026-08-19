@@ -1,0 +1,11 @@
+{
+  "page": "catalogue.html",
+  "images_directory": "images/produits/",
+  "page_images": [
+    "images/catalogue-hero.webp",
+    "images/catalogue-default.webp",
+    "images/catalogue-project-default.webp",
+    "images/catalogue-expertise-default.webp"
+  ],
+  "documents_directory": "documents/"
+}

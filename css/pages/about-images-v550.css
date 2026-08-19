@@ -1,0 +1,15 @@
+.ime-domain-visual.industry {
+  background-image: linear-gradient(135deg, rgba(217, 164, 65, .12), rgba(3, 27, 78, .18)), url('../../content/a-propos/images/domaine-industrie.webp?v=550');
+}
+
+.ime-domain-visual.energy {
+  background-image: linear-gradient(135deg, rgba(217, 164, 65, .10), rgba(3, 27, 78, .20)), url('../../content/a-propos/images/domaine-energie.webp?v=550');
+}
+
+.ime-domain-visual.datacenter {
+  background-image: linear-gradient(135deg, rgba(217, 164, 65, .10), rgba(3, 27, 78, .20)), url('../../content/a-propos/images/domaine-data-center.webp?v=550');
+}
+
+.ime-domain-visual.infrastructure {
+  background-image: linear-gradient(135deg, rgba(217, 164, 65, .10), rgba(3, 27, 78, .22)), url('../../content/a-propos/images/domaine-infrastructures.webp?v=550');
+}

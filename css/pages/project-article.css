@@ -1,0 +1,32 @@
+/* Article de projet — IME facilitateur et coordinateur */
+.v44-project-modal-window{width:min(940px,calc(100vw - 36px));max-height:90vh;overflow:auto;border-radius:20px}
+.v44-project-modal-close{position:sticky;float:right;right:16px;top:14px;z-index:5;width:38px;height:38px;margin:14px 14px -52px 0;border:1px solid rgba(6,26,73,.12);background:rgba(255,255,255,.94);box-shadow:0 6px 18px rgba(3,27,78,.14)}
+.ime-project-article{background:#fff}
+.ime-project-article-hero{position:relative;height:clamp(300px,46vw,470px);overflow:hidden;background:#031b4e}
+.ime-project-article-hero>img{width:100%;height:100%;object-fit:cover;display:block}
+.ime-project-article-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,27,78,.08) 18%,rgba(3,27,78,.88) 100%)}
+.ime-project-article-heading{position:absolute;left:clamp(24px,6vw,68px);right:clamp(24px,6vw,68px);bottom:clamp(28px,5vw,54px);color:#fff}
+.ime-project-article-heading>span{color:#e5a41a;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.18em}
+.ime-project-article-heading h2{max-width:720px;margin:12px 0;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,5vw,52px);line-height:1.06;letter-spacing:-.025em}
+.ime-project-article-heading p{margin:0;color:rgba(255,255,255,.78);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.ime-project-article-body{max-width:760px;margin:auto;padding:clamp(28px,6vw,64px)}
+.ime-project-facts{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 18px;padding:0 0 22px;border-bottom:1px solid #dfe5ee}
+.ime-project-facts div{padding:0 22px;border-right:1px solid #dfe5ee}
+.ime-project-facts div:first-child{padding-left:0}
+.ime-project-facts div:last-child{border-right:0}
+.ime-project-facts dt{color:#7a8598;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.13em}
+.ime-project-facts dd{margin:7px 0 0;color:#061a49;font-size:15px;font-weight:800}
+.ime-project-article .ime-proj-specs-strip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.ime-project-article .ime-proj-specs-strip span{padding:9px 11px;border-radius:999px;background:#f3f6fb;color:#061a49;font-size:12px;font-weight:800}
+.ime-project-section{display:grid;grid-template-columns:38px 1fr;gap:18px;padding:25px 0;border-top:1px solid #e8edf3}
+.ime-project-section-number{padding-top:3px;color:#d99a13;font-size:11px;font-weight:900;letter-spacing:.14em}
+.ime-project-section h3,.ime-project-role h3{margin:0 0 9px;color:#061a49;font-family:Georgia,"Times New Roman",serif;font-size:23px;line-height:1.2}
+.ime-project-section p,.ime-project-role p,.ime-project-disclaimer p{margin:0;color:#586579;font-size:14px;line-height:1.75}
+.ime-project-role{margin:12px 0 28px;padding:28px 30px;border-left:4px solid #d99a13;border-radius:0 15px 15px 0;background:#f4f7fb}
+.ime-project-role>span{display:block;margin-bottom:10px;color:#d99a13;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.16em}
+.ime-project-disclaimer{margin-top:28px;padding:20px 22px;border:1px solid #dfe5ee;border-radius:12px;background:#fff}
+.ime-project-disclaimer strong{display:block;margin-bottom:7px;color:#061a49;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.ime-project-disclaimer p{font-size:12px;line-height:1.65}
+.ime-project-article .ime-proj-actions{margin-top:26px}
+.ime-project-article .ime-proj-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:0;border-radius:10px;background:#061a49;color:#fff;font-weight:900;cursor:pointer}
+@media(max-width:720px){.v44-project-modal-window{width:calc(100vw - 20px);max-height:92vh;border-radius:15px}.ime-project-article-hero{height:310px}.ime-project-article-body{padding:28px 22px}.ime-project-facts{grid-template-columns:1fr;gap:13px}.ime-project-facts div,.ime-project-facts div:first-child{padding:0;border:0}.ime-project-section{grid-template-columns:30px 1fr;gap:10px}.ime-project-section h3,.ime-project-role h3{font-size:20px}.ime-project-role{padding:22px 20px}.ime-project-article .ime-proj-btn{width:100%}}

@@ -1,0 +1,17 @@
+{
+  "page": "expertise.html",
+  "images": [
+    "images/expertise-industrial-yellow-cabinets.webp",
+    "images/fat-testing-cover.webp",
+    "images/industrial-collaboration-cover.webp",
+    "images/project-references-cover.webp",
+    "images/technical-visits-cover.webp"
+  ],
+  "videos": [
+    "videos/fat-testing.mp4",
+    "videos/industrial-collaboration.mp4",
+    "videos/project-references.mp4",
+    "videos/technical-visits.mp4"
+  ],
+  "documents": []
+}

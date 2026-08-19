@@ -1,0 +1,25 @@
+/* V526 — recherche compacte et discrète */
+.ime-global-search{pointer-events:none;background:transparent}
+.ime-global-search-backdrop{pointer-events:auto;background:transparent;backdrop-filter:none}
+.ime-global-search-panel{position:fixed;pointer-events:auto;width:390px;max-height:none;margin:0;overflow:hidden;border:1px solid rgba(7,31,79,.09);border-radius:11px;background:#fcfdff;box-shadow:0 12px 30px rgba(7,31,79,.11)}
+.ime-global-search-head{display:none}
+.ime-global-search-input{height:46px!important;gap:0!important;padding:0 14px!important;border:0!important;background:#fcfdff!important}
+.ime-global-search-input span{display:none!important}
+.ime-global-search-input input{height:46px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#071f4f!important;font-size:12.5px!important}
+.ime-global-search-input input:focus{border:0!important;box-shadow:none!important}
+.ime-global-search-input input::placeholder{color:#8a94a5}
+.ime-global-search-results{max-height:282px;overflow:hidden;padding:4px;background:#f7f9fc;border-top:1px solid #e7ebf1}
+.ime-global-search-results[hidden]{display:none}
+.ime-search-compact-result{display:grid;min-height:52px;grid-template-columns:1fr 14px;align-items:center;gap:8px;padding:7px 9px;border:1px solid transparent;border-radius:7px;color:#071f4f;text-decoration:none;transition:background .16s ease,border-color .16s ease}
+.ime-search-compact-result+.ime-search-compact-result{margin-top:2px}
+.ime-search-compact-result:hover,.ime-search-compact-result:focus{border-color:rgba(7,31,79,.08);background:#fff;outline:none}
+.ime-search-compact-result>span{display:block}
+.ime-search-compact-result small{display:block;margin-bottom:1px;color:#a67816;font-size:7px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.ime-search-compact-result strong{display:block;color:#071f4f;font-size:12px;line-height:1.2}
+.ime-search-compact-result em{display:block;margin-top:1px;overflow:hidden;color:#7c8697;font-size:9.5px;font-style:normal;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.ime-search-compact-result b{color:#c78c0e;font-size:13px;font-weight:700}
+.ime-search-compact-empty{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px}
+.ime-search-compact-empty span{color:#727e91;font-size:11px}
+.ime-search-compact-empty button{padding:7px 9px;border:1px solid rgba(7,31,79,.12);border-radius:7px;background:#fff;color:#071f4f;font-size:9.5px;font-weight:800;cursor:pointer}
+.ime-search-open body{overflow:auto}
+@media(max-width:560px){.ime-global-search-panel{max-width:calc(100vw - 20px)}.ime-global-search-results{max-height:300px}}

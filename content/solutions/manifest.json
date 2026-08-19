@@ -1,0 +1,18 @@
+{
+  "page": "solutions.html",
+  "images": [
+    "images/solution-hero-industrial-frame.webp",
+    "images/secteur-oil-gas.webp",
+    "images/secteur-data-centers-telecom.webp",
+    "images/secteur-industrie-infrastructures.webp",
+    "images/galerie-ups-industriels.webp",
+    "images/galerie-redresseurs.webp",
+    "images/galerie-onduleurs-dc-ac.webp",
+    "images/galerie-convertisseurs-frequence.webp",
+    "images/galerie-sts-ats.webp",
+    "images/galerie-regulateurs-tension.webp",
+    "images/galerie-ups-modulaires.webp",
+    "images/galerie-systemes-rack.webp"
+  ],
+  "documents": []
+}

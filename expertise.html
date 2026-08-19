@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Expertise — Invest Mentor Energie</title>
+<link rel="stylesheet" href="css/main-expertise.css?v=5441">
+<link rel="stylesheet" href="css/core/responsive.css?v=5441">
+<link rel="stylesheet" href="css/components/page-hero.css?v=403">
+<style>
+/* Expertise compact visual upgrade */
+.expertise-page section,
+.page-expertise section,
+main section{
+  padding-top:56px !important;
+  padding-bottom:56px !important;
+}
+.expertise-credibility,
+.expertise-stats,
+.credibility-strip{
+  padding-top:18px !important;
+  padding-bottom:18px !important;
+}
+.expertise-visual-proof{
+  padding:56px 0 !important;
+}
+.expertise-visual-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:34px;
+  align-items:center;
+}
+.expertise-visual-media{
+  position:relative;
+  min-height:auto;
+  border-radius:24px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#071a33,#0f335e);
+  box-shadow:0 24px 70px rgba(5,18,38,.18);
+}
+.expertise-visual-media img{
+  width:100%;
+  height:100%;
+  min-height:auto;
+  object-fit:cover;
+  display:block;
+}
+.expertise-visual-badge{
+  position:absolute;
+  left:22px;
+  bottom:22px;
+  background:rgba(255,255,255,.92);
+  color:#082342;
+  border-radius:999px;
+  padding:10px 16px;
+  font-size:13px;
+  font-weight:700;
+}
+.expertise-visual-content h2{
+  margin:0 0 14px;
+}
+.expertise-visual-content p{
+  margin-bottom:18px;
+  line-height:1.65;
+}
+.expertise-proof-list{
+  display:grid;
+  gap:10px;
+  margin-top:20px;
+}
+.expertise-proof-item{
+  border:1px solid rgba(10,35,70,.12);
+  border-radius:14px;
+  padding:13px 15px;
+  background:#fff;
+}
+.expertise-video-capsule{
+  margin-top:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:18px 20px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#071a33,#0b2c55);
+  color:#fff;
+}
+.expertise-video-capsule strong{
+  display:block;
+  margin-bottom:4px;
+}
+.expertise-video-capsule span{
+  opacity:.82;
+  font-size:14px;
+}
+.expertise-video-capsule a{
+  color:#fff;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;
+  padding:10px 16px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+@media(max-width:900px){
+  .expertise-visual-grid{grid-template-columns:1fr;}
+  .expertise-video-capsule{align-items:flex-start;flex-direction:column;}
+  main section{padding-top:42px !important;padding-bottom:42px !important;}
+}
+</style>
+<style id="imex-expertise-repositioning">
+.imex-main{background:#f6f8fb;color:#0b1f3a;}
+.imex-hero{position:relative;min-height:62vh;height:auto;display:flex;align-items:center;overflow:hidden;background:#071a33;}
+.imex-hero-media{position:absolute;inset:0;z-index:0;}
+.imex-hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.85) saturate(.90);}
+.imex-hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,27,78,.98) 0%,rgba(3,27,78,.94) 34%,rgba(3,27,78,.70) 58%,rgba(3,27,78,.30) 82%,rgba(3,27,78,.10) 100%);pointer-events:none;}
+.imex-hero-content{position:relative;z-index:2;width:100%;max-width:620px;margin-left:0;margin-right:auto;padding-left:clamp(56px,6vw,96px);padding-right:24px;padding-top:0;padding-bottom:0;transform:none;}
+.imex-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#d7b46a;margin-bottom:16px;font-family:inherit;}
+.imex-hero h1{max-width:620px;margin:0;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,3.2vw,3.2rem);font-weight:700;line-height:1.02;letter-spacing:-.045em;}
+.imex-hero p{max-width:590px;margin:18px 0 0;color:rgba(255,255,255,.84);font-size:1rem;line-height:1.72;font-family:inherit;}
+.imex-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;}
+.imex-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 20px;font-weight:800;text-decoration:none;transition:.2s ease;}
+.imex-btn.primary{background:#d7b46a;color:#071a33;}
+.imex-btn.secondary{border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.05);}
+.imex-cred{height:60px;background:#fff;border-bottom:1px solid rgba(8,28,58,.08);display:flex;align-items:center;}
+.imex-cred-grid{width:min(1180px,92vw);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;height:60px;}
+.imex-cred-item{padding:4px 12px;border-left:1px solid rgba(8,28,58,.08);font-weight:800;font-size:13px;line-height:1.15;color:#0b1f3a;text-align:center;}
+.imex-cred-item:first-child{border-left:0;}
+.imex-section{width:min(1180px,92vw);margin:0 auto;padding:58px 0;}
+.imex-section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px;}
+.imex-section-head span,.imex-proof-head span{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#c19a45;margin-bottom:8px;}
+.imex-section-head h2,.imex-proof-head h2{margin:0;color:#081c3a;font-size:clamp(28px,2.8vw,40px);line-height:1.08;letter-spacing:-.035em;max-width:700px;}
+.imex-section-head p,.imex-proof-head p{margin:0;max-width:440px;color:#5d6a7c;line-height:1.65;}
+.imex-proof{width:min(1180px,92vw);margin:0 auto;padding:46px 0 28px;}
+.imex-proof-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:22px;}
+.imex-proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.imex-proof-card{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#081c3a;border:1px solid rgba(8,28,58,.08);box-shadow:0 16px 36px rgba(8,28,58,.08);text-decoration:none;}
+.imex-proof-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.imex-proof-card.video{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#071a33,#0b2c55);}
+.imex-proof-play{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);color:#081c3a;display:flex;align-items:center;justify-content:center;font-weight:900;position:relative;z-index:2;}
+.imex-proof-caption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;color:#fff;font-size:13px;font-weight:800;background:linear-gradient(180deg,transparent,rgba(3,13,30,.82));z-index:3;}
+.imex-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.imex-pillar{background:#fff;border:1px solid rgba(8,28,58,.08);border-radius:22px;padding:24px 22px;box-shadow:0 18px 42px rgba(8,28,58,.055);}
+.imex-pillar strong{display:inline-flex;color:#c19a45;font-size:13px;margin-bottom:18px;}
+.imex-pillar h3{margin:0 0 12px;color:#081c3a;font-size:21px;line-height:1.12;letter-spacing:-.02em;}
+.imex-pillar p{margin:0 0 16px;color:#657287;line-height:1.62;font-size:14.5px;}
+.imex-pillar ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;}
+.imex-pillar li{position:relative;padding-left:16px;color:#263b59;font-size:13.5px;line-height:1.4;}
+.imex-pillar li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#d7b46a;}
+.imex-split{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:stretch;}
+.imex-turkey-card{background:#081c3a;color:#fff;border-radius:26px;padding:34px;position:relative;overflow:hidden;}
+.imex-turkey-card span{color:#d7b46a;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;}
+.imex-turkey-card h2{margin:14px 0;color:#fff;font-size:clamp(30px,3vw,38px);line-height:1.06;letter-spacing:-.04em;}
+.imex-turkey-card p{color:rgba(255,255,255,.78);line-height:1.72;margin:0;}
+.imex-why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.imex-why{background:#fff;border:1px solid rgba(8,28,58,.08);border-radius:18px;padding:20px;}
+.imex-why h3{margin:0 0 8px;color:#081c3a;font-size:18px;}
+.imex-why p{margin:0;color:#657287;line-height:1.55;font-size:14px;}
+.imex-process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.imex-step{background:#fff;border:1px solid rgba(8,28,58,.08);border-radius:18px;padding:18px;}
+.imex-step strong{display:block;color:#c19a45;margin-bottom:14px;}
+.imex-step h3{margin:0 0 8px;font-size:17px;color:#081c3a;}
+.imex-step p{margin:0;color:#657287;font-size:13.5px;line-height:1.55;}
+@media(max-width:980px){
+  .imex-cred-grid,.imex-pillars,.imex-process,.imex-proof-grid{grid-template-columns:repeat(2,1fr)}
+  .imex-split{grid-template-columns:1fr}
+  .imex-section-head,.imex-proof-head{display:block}
+  .imex-section-head p,.imex-proof-head p{margin-top:12px}
+  .imex-section{padding:48px 0}
+  .imex-hero-content{padding-inline:clamp(24px,6vw,96px);padding-top:0;padding-bottom:0}
+  .imex-hero h1{font-size:clamp(2.1rem,3.8vw,3.6rem)}
+  .imex-hero p{font-size:16px}
+}
+@media(max-width:640px){.imex-hero-content{max-width:100%;padding-left:24px;padding-right:24px}.imex-hero h1{font-size:clamp(2rem,10vw,2.8rem)}
+  .imex-hero{min-height:62vh;height:auto}
+  .imex-cred-grid,.imex-pillars,.imex-process,.imex-proof-grid,.imex-why-grid{grid-template-columns:1fr}
+  .imex-cred-item{border-left:0;border-top:1px solid rgba(8,28,58,.08)}
+  .imex-cred-item:first-child{border-top:0}
+}
+</style>
+<style id="imex-cta-compact-fix">
+.v53-cta-final{padding:36px 0 !important;}
+.v53-cta-final-inner{padding:28px 34px !important;min-height:auto !important;}
+.v53-cta-final-text h2{font-size:clamp(25px,2.8vw,36px) !important;margin-bottom:8px !important;}
+.v53-cta-final-text p{margin:0 !important;line-height:1.5 !important;}
+.v53-cta-final-actions{gap:10px !important;}
+.v53-cta-btn{padding:11px 18px !important;}
+@media(max-width:720px){
+  .imex-cred{height:auto;min-height:60px;}
+  .imex-cred-grid{height:auto;grid-template-columns:1fr 1fr;}
+  .v53-cta-final-inner{padding:22px !important;}
+}
+</style>
+<style id="imex-v335-video-cta-lang-fix">
+.imex-btn,.v53-cta-btn,.imex-video-item,.imex-youtube-more{cursor:pointer;}
+.imex-btn:hover,.imex-btn:focus-visible,.v53-cta-btn:hover,.v53-cta-btn:focus-visible{transform:translateY(-2px);box-shadow:0 18px 42px rgba(3,27,78,.22);outline:none;}
+.imex-btn.primary:hover,.imex-btn.primary:focus-visible{background:#e3c57e;color:#06162c;}
+.imex-btn.secondary:hover,.imex-btn.secondary:focus-visible{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.58);}
+.imex-video-head{align-items:center;}
+.imex-youtube-more{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.16);background:#082d63;color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:800;font-size:12px;box-shadow:0 10px 24px rgba(8,45,99,.14);transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;}
+.imex-youtube-more:hover,.imex-youtube-more:focus-visible{transform:translateY(-1px);box-shadow:0 14px 32px rgba(8,45,99,.20);background:#0a3676;border-color:rgba(255,255,255,.26);color:#fff;outline:none;}
+.imex-youtube-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+.imex-youtube-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0;overflow:hidden;min-height:190px;border-radius:20px;background:linear-gradient(135deg,#06162c,#0b2b55 58%,#071a33);box-shadow:0 18px 42px rgba(7,26,51,.12);border:1px solid rgba(255,255,255,.08);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
+.imex-youtube-card:hover,.imex-youtube-card:focus-visible{transform:translateY(-3px);box-shadow:0 24px 58px rgba(7,26,51,.20);border-color:rgba(215,180,106,.35);outline:none;}
+.imex-youtube-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 20%,rgba(215,180,106,.32),transparent 30%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 42%);pointer-events:none;}
+.imex-youtube-thumb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden;}
+.imex-youtube-thumb em{position:absolute;left:16px;top:16px;color:rgba(255,255,255,.62);font-style:normal;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;}
+.imex-youtube-card .imex-video-play{position:relative;z-index:2;width:54px;height:54px;background:#fff;color:#08265a;box-shadow:0 18px 42px rgba(0,0,0,.26);}
+.imex-youtube-meta{position:relative;z-index:2;display:block;padding:0 18px 18px;color:#fff;}
+.imex-youtube-meta strong{display:block;color:#fff;font-size:15px;line-height:1.2;}
+.imex-youtube-meta small{display:block;margin-top:7px;color:rgba(255,255,255,.72);font-size:12px;line-height:1.45;}
+.imex-video-modal{padding:clamp(14px,3vw,28px);z-index:100000;}
+.imex-video-modal-box{width:min(780px,92vw);max-height:86vh;overflow:auto;border-radius:24px;padding:14px 14px 20px;background:linear-gradient(180deg,#fff,#f7f9fc);box-shadow:0 36px 100px rgba(0,0,0,.38);}
+.imex-video-frame{width:100%;aspect-ratio:16/9;max-height:min(52vh,440px);border-radius:18px;background:linear-gradient(135deg,#041326,#071f43);}
+.imex-video-close{right:14px;top:14px;background:rgba(255,255,255,.94);box-shadow:0 10px 28px rgba(0,0,0,.16);}
+.imex-video-placeholder{padding:22px;text-align:center;}
+@media(max-width:1100px){.imex-youtube-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.imex-video-head{align-items:flex-start;}}
+@media(max-width:640px){.imex-youtube-grid{grid-template-columns:1fr;}.imex-video-head{display:flex;align-items:flex-start;}.imex-youtube-more{margin-top:12px}.imex-video-modal{padding:12px}.imex-video-modal-box{width:94vw;max-height:82vh;border-radius:20px;padding:10px 10px 16px}.imex-video-frame{max-height:44vh;border-radius:15px}.imex-video-close{right:10px;top:10px}}
+</style>
+<style id="imex-v343-video-premium-compact-fix">
+/* Expertise videos — premium video-only cards */
+.imex-proof.imex-video-showcase{position:relative;}
+.imex-video-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px;}
+.imex-youtube-more{align-self:flex-start;margin-top:4px;border:1px solid rgba(126,167,255,.24);background:rgba(8,45,99,.78);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-weight:700;font-size:12px;letter-spacing:.01em;box-shadow:none;opacity:.82;transition:opacity .22s ease,transform .22s ease,background .22s ease,border-color .22s ease;}
+.imex-youtube-more:hover,.imex-youtube-more:focus-visible{opacity:1;transform:translateX(2px);background:#0a3676;border-color:rgba(126,167,255,.38);color:#fff;outline:none;}
+.imex-youtube-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+.imex-youtube-card{position:relative;overflow:hidden;align-items:stretch;min-height:205px;border-radius:20px;background:#071a33;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 42px rgba(7,26,51,.13);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
+.imex-youtube-card:hover,.imex-youtube-card:focus-visible{transform:translateY(-3px);box-shadow:0 24px 58px rgba(7,26,51,.22);border-color:rgba(215,180,106,.34);outline:none;}
+.imex-youtube-card:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(3,18,38,.10),rgba(3,18,38,.58));pointer-events:none;transition:opacity .28s ease;}
+.imex-youtube-card:hover:before,.imex-youtube-card:focus-visible:before{opacity:.55;}
+.imex-youtube-thumb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background-image:linear-gradient(135deg,rgba(4,19,38,.16),rgba(7,31,67,.54)),var(--thumb);background-size:cover;background-position:center;transition:transform .38s ease,filter .38s ease;}
+.imex-youtube-card:hover .imex-youtube-thumb,.imex-youtube-card:focus-visible .imex-youtube-thumb{transform:scale(1.05);filter:saturate(1.06) contrast(1.05);}
+.imex-youtube-thumb em{position:absolute;left:16px;top:16px;z-index:2;color:rgba(255,255,255,.62);font-style:normal;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;}
+.imex-youtube-card .imex-video-play{position:relative;z-index:3;width:52px;height:52px;background:rgba(255,255,255,.94);color:#08265a;box-shadow:0 18px 42px rgba(0,0,0,.24);transition:transform .25s ease,box-shadow .25s ease,background .25s ease;}
+.imex-youtube-card:hover .imex-video-play,.imex-youtube-card:focus-visible .imex-video-play{transform:scale(1.08);background:#fff;box-shadow:0 22px 52px rgba(0,0,0,.34);}
+.imex-youtube-meta{position:absolute;left:0;right:0;bottom:0;z-index:4;display:block;padding:20px 18px 18px;color:#fff;background:linear-gradient(180deg,rgba(7,26,51,0),rgba(7,26,51,.88));transform:translateY(100%);opacity:0;transition:transform .28s ease,opacity .24s ease;}
+.imex-youtube-meta strong{display:block;color:#fff;font-size:15px;line-height:1.2;font-weight:800;}
+.imex-youtube-meta small{display:block;margin-top:7px;color:rgba(255,255,255,.76);font-size:12px;line-height:1.45;}
+.imex-youtube-card:hover .imex-youtube-meta,.imex-youtube-card:focus-visible .imex-youtube-meta{transform:translateY(0);opacity:1;}
+/* Compact premium floating player */
+.imex-video-modal{padding:clamp(16px,3vw,32px);z-index:1000000;}
+.imex-video-modal-box{width:min(700px,92vw);height:min(720px,88vh);max-height:88vh;overflow:auto;border-radius:22px;padding:14px 14px 18px;background:linear-gradient(180deg,#071a33,#041326);box-shadow:0 34px 96px rgba(0,0,0,.48);border:1px solid rgba(255,255,255,.12);}
+.imex-video-frame{width:100%;height:min(540px,64vh);aspect-ratio:auto;border-radius:18px;background:linear-gradient(135deg,#041326,#071f43);overflow:hidden;}
+.imex-video-frame video{width:100%;height:100%;display:block;border:0;border-radius:inherit;background:#041326;object-fit:contain;}
+.imex-video-modal-box h3{color:#fff;margin:14px 4px 2px;font-size:18px;line-height:1.25;}
+.imex-video-close{right:16px;top:16px;background:rgba(255,255,255,.92);color:#071a33;box-shadow:0 12px 30px rgba(0,0,0,.22);}
+.imex-video-placeholder{padding:22px;text-align:center;color:rgba(255,255,255,.78);}
+@media(max-width:1100px){.imex-youtube-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.imex-video-head{align-items:flex-start;}}
+@media(max-width:640px){.imex-youtube-grid{grid-template-columns:1fr;}.imex-video-head{align-items:flex-start;}.imex-youtube-more{margin-top:8px}.imex-video-modal{padding:12px}.imex-video-modal-box{width:94vw;height:min(700px,86vh);border-radius:20px;padding:10px 10px 16px}.imex-video-frame{height:min(520px,62vh);border-radius:15px}.imex-video-close{right:10px;top:10px}.imex-youtube-meta{transform:translateY(0);opacity:1;}}
+</style>
+<style id="imex-v346-modal-glass-fix">
+/* V346 — modal video premium: lighter translucent glass background */
+.imex-video-modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(14px,2.6vw,28px);z-index:2147483000;background:rgba(176,194,220,.22);backdrop-filter:blur(14px) saturate(115%);-webkit-backdrop-filter:blur(14px) saturate(115%);}
+.imex-video-modal[aria-hidden="true"]{display:none;}
+.imex-video-modal-box{position:relative;width:min(720px,88vw);height:auto;max-height:88vh;overflow:visible;border-radius:22px;padding:12px;background:linear-gradient(180deg,rgba(30,62,104,.78),rgba(8,33,70,.72));border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 80px rgba(7,18,42,.36),inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;gap:12px;}
+.imex-video-frame{width:100%;height:auto;aspect-ratio:16/9;min-height:auto;max-height:calc(88vh - 120px);border-radius:17px;background:#020814;overflow:hidden;flex:0 0 auto;box-shadow:0 18px 44px rgba(0,0,0,.24);}
+.imex-video-frame video,.imex-video-frame iframe{width:100%;height:100%;display:block;border:0;border-radius:inherit;background:#020814;object-fit:contain;}
+.imex-video-info{min-height:58px;padding:0 4px 2px;color:#fff;background:transparent;}
+.imex-video-modal-box h3{margin:0 0 5px!important;color:#fff;font-size:18px;line-height:1.25;font-weight:800;text-shadow:0 1px 10px rgba(0,0,0,.18);}
+.imex-video-info p{margin:0;color:rgba(255,255,255,.78);font-size:13px;line-height:1.45;max-width:620px;}
+.imex-video-close{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:999px;background:rgba(255,255,255,.74);color:#071a33;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.18);z-index:5;cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.imex-video-close:hover,.imex-video-close:focus-visible{transform:scale(1.04);background:rgba(255,255,255,.96);box-shadow:0 12px 32px rgba(0,0,0,.22);outline:none;}
+.imex-video-placeholder{height:100%;display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;color:rgba(255,255,255,.78);}
+@media (min-height:760px){.imex-video-modal-box{width:min(760px,88vw);} .imex-video-frame{max-height:calc(88vh - 118px);}}
+@media (max-width:640px){.imex-video-modal{padding:10px;background:rgba(176,194,220,.25);}.imex-video-modal-box{width:94vw;max-height:86vh;border-radius:18px;padding:10px;gap:10px}.imex-video-frame{max-height:calc(86vh - 112px);border-radius:14px}.imex-video-info{min-height:54px}.imex-video-modal-box h3{font-size:16px}.imex-video-info p{font-size:12px}.imex-video-close{right:10px;top:10px;width:32px;height:32px;font-size:21px}}
+</style>
+<style id="imex-v347-video-poster-premium">
+/* V347 — video cards and modal use real preview covers, replaceable later */
+.imex-youtube-thumb{background-image:linear-gradient(135deg,rgba(4,19,38,.08),rgba(7,31,67,.26)),var(--thumb)!important;}
+.imex-youtube-card:before{background:linear-gradient(180deg,rgba(3,18,38,.04),rgba(3,18,38,.42))!important;}
+.imex-youtube-card:hover:before,.imex-youtube-card:focus-visible:before{opacity:.44!important;}
+.imex-video-frame{background:rgba(3,13,31,.42)!important;}
+.imex-video-frame video{object-fit:cover!important;background:rgba(3,13,31,.42)!important;}
+.imex-video-placeholder{background-size:cover;background-position:center;}
+</style>
+</head>
+<body class="v53-expertise-page expertise-blue-unified">
+<div class="ime-topbar">
+<span class="ime-topbar-geo">Istanbul · Afrique · Moyen-Orient · International</span>
+<div class="ime-topbar-contacts">
+<a href="https://wa.me/905428911255" data-ime-link="whatsapp" class="ime-topbar-link" target="_blank" rel="noopener">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.556 4.121 1.528 5.849L.057 24l6.304-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.652-.51-5.17-1.4l-.371-.22-3.843 1.008 1.027-3.745-.242-.385A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
++90 542 891 12 55
+</a>
+<a href="mailto:contact@im-energie.com" data-ime-link="email" class="ime-topbar-link">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+contact@im-energie.com
+</a>
+</div>
+</div>
+<header class="nav">
+<div class="navin">
+<a class="brand" href="index.html" aria-label="Invest Mentor Energie">
+<img src="content/commun/images/logo/logo-full.webp" alt="Invest Mentor Energie">
+</a>
+<button class="mobile-toggle" type="button">☰</button>
+<nav class="menu">
+<a data-page="index" href="index.html">Accueil</a><a href="about.html">À propos</a>
+<span class="ime-nav-dropdown">
+<a href="solutions.html">Solutions</a>
+<div class="ime-dropdown-menu">
+<a href="catalogue.html?category=ups">UPS industriels</a>
+<a href="catalogue.html?category=inverter">Onduleurs</a>
+<a href="catalogue.html?category=rectifier">Redresseurs &amp; systèmes AC/DC</a>
+<div class="ime-dropdown-footer"><a href="catalogue.html">Voir plus →</a></div>
+</div>
+</span>
+<a data-page="expertise" class="active" href="expertise.html">Expertise</a>
+<a data-page="projects" href="projects.html">Projets</a>
+<a data-page="contact" href="contact.html">Contact</a>
+</nav>
+<div class="ime-header-actions">
+<button class="ime-search-toggle" type="button" aria-label="Rechercher" aria-expanded="false">⌕</button>
+<div class="ime-lang-switch" aria-label="Language switch">
+<button type="button" class="active" data-lang="fr">FR</button>
+<button type="button" data-lang="en">EN</button>
+</div>
+<a class="btn primary cta-nav ime-quote-btn" href="contact.html">Besoin de devis</a>
+</div>
+</div>
+</header>
+<main class="imex-main">
+<section class="imex-hero" aria-labelledby="expertise-hero-title">
+  <div class="imex-hero-media" aria-hidden="true"><img src="content/expertise/images/expertise-industrial-yellow-cabinets.webp" alt=""></div>
+  <div class="imex-hero-content">
+    <span class="imex-eyebrow">Expertises &amp; Expériences</span>
+    <h1 id="expertise-hero-title">Engineering, Sourcing &amp; Industrial Project Development</h1>
+    <p>Nous accompagnons les industriels, EPC, intégrateurs, distributeurs et investisseurs dans l’identification de solutions, de partenaires et d’opportunités de développement grâce à un réseau industriel établi en Turquie et une expertise reconnue dans la gestion de projets internationaux.</p>
+    <div class="imex-actions">
+      <a href="contact.html#contact-form" class="imex-btn primary">Discuter d’un projet</a>
+      <a href="#imex-pillars" class="imex-btn secondary">Notre approche</a>
+    </div>
+  </div>
+</section>
+<section class="imex-cred" aria-label="Crédibilité IM Energie">
+  <div class="imex-cred-grid">
+    <div class="imex-cred-item">Collaborations dans +15 pays en Afrique</div>
+    <div class="imex-cred-item">Réseau industriel turc qualifié</div>
+    <div class="imex-cred-item">Expertise B2B internationale</div>
+    <div class="imex-cred-item">Support projet de bout en bout</div>
+  </div>
+</section>
+<section class="imex-section" id="imex-pillars">
+  <div class="imex-section-head">
+    <div>
+      <span>Nos domaines d’expertise</span>
+      <h2>Une approche à la fois technique, commerciale et opérationnelle.</h2>
+    </div>
+    <p>IM Energie agit comme partenaire de coordination entre les besoins clients, les fabricants, les contraintes projet et les marchés internationaux.</p>
+  </div>
+  <div class="imex-pillars">
+    <article class="imex-pillar">
+      <strong>01</strong>
+      <h3>Engineering &amp; Technical Advisory</h3>
+      <p>Analyse des besoins, validation des spécifications, dimensionnement et clarification technique avant engagement.</p>
+      <ul><li>Analyse du cahier des charges</li><li>Dimensionnement préliminaire</li><li>Validation technique</li><li>Documentation projet</li></ul>
+    </article>
+    <article class="imex-pillar">
+      <strong>02</strong>
+      <h3>Turkish Industrial Network</h3>
+      <p>Accès à un réseau de fabricants qualifiés en Turquie et coordination locale avec les bons partenaires industriels.</p>
+      <ul><li>Identification fournisseurs</li><li>Qualification partenaires</li><li>Solutions OEM / ODM</li><li>Coordination locale</li></ul>
+    </article>
+    <article class="imex-pillar">
+      <strong>03</strong>
+      <h3>International Project Delivery</h3>
+      <p>Suivi des livrables, documents, validations, tests et contraintes export pour sécuriser l’exécution du projet.</p>
+      <ul><li>Design packs</li><li>FAT &amp; inspections</li><li>Certifications</li><li>Logistique export</li></ul>
+    </article>
+    <article class="imex-pillar">
+      <strong>04</strong>
+      <h3>Business Development &amp; Market Access</h3>
+      <p>Développement de marchés, représentation commerciale, recherche de partenaires et mise en relation B2B.</p>
+      <ul><li>Développement commercial</li><li>Partenariats Afrique–Turquie</li><li>Représentation B2B</li><li>Opportunités projets</li></ul>
+    </article>
+  </div>
+</section>
+<section class="imex-section">
+  <div class="imex-split">
+    <div class="imex-turkey-card">
+      <span>Pourquoi la Turquie ?</span>
+      <h2>Un hub industriel compétitif entre Europe, Afrique et Moyen-Orient.</h2>
+      <p>La Turquie combine capacité industrielle, flexibilité de fabrication, proximité logistique et un écosystème de fournisseurs capables d’adapter les solutions aux réalités des projets internationaux.</p>
+    </div>
+    <div class="imex-why-grid">
+      <article class="imex-why"><h3>Base industrielle compétitive</h3><p>Un écosystème capable de proposer des solutions fiables, adaptées et optimisées en coût.</p></article>
+      <article class="imex-why"><h3>Fabricants qualifiés</h3><p>Sélection de partenaires selon les exigences techniques, normatives et commerciales du projet.</p></article>
+      <article class="imex-why"><h3>Solutions OEM &amp; ODM</h3><p>Possibilité d’adapter la configuration, la documentation et l’approche produit selon le marché.</p></article>
+      <article class="imex-why"><h3>Délais maîtrisés</h3><p>Coordination locale pour réduire les frictions entre offre, validation, production et expédition.</p></article>
+    </div>
+  </div>
+</section>
+<section class="imex-section">
+  <div class="imex-section-head">
+    <div><span>Exécution projet</span><h2>Un accompagnement structuré de l’idée au déploiement.</h2></div>
+    <p>Chaque projet est suivi avec une logique de coordination : besoin, solution, partenaire, documentation, livraison.</p>
+  </div>
+  <div class="imex-process">
+    <article class="imex-step"><strong>01</strong><h3>Qualification</h3><p>Besoin client, contraintes marché et objectifs commerciaux.</p></article>
+    <article class="imex-step"><strong>02</strong><h3>Sourcing</h3><p>Identification des fabricants et partenaires adaptés.</p></article>
+    <article class="imex-step"><strong>03</strong><h3>Validation</h3><p>Clarifications techniques, offre et documents projet.</p></article>
+    <article class="imex-step"><strong>04</strong><h3>Coordination</h3><p>Suivi fabricant, FAT, certificats et logistique.</p></article>
+    <article class="imex-step"><strong>05</strong><h3>Support</h3><p>Assistance client, mise en service et continuité relationnelle.</p></article>
+  </div>
+</section>
+<section class="imex-proof imex-video-showcase" aria-label="Capsules vidéo IM Energie">
+  <div class="imex-proof-head imex-video-head">
+    <div>
+      <span>Références &amp; actualités</span>
+      <h2>Retours d’expérience terrain.</h2>
+    </div>
+    <a class="imex-youtube-more" href="https://www.youtube.com/@InvestMentorEnergie" target="_blank" rel="noopener">Voir plus</a>
+  </div>
+  <div class="imex-video-list imex-youtube-grid">
+    <button class="imex-video-item imex-youtube-card" type="button" data-youtube-id-fr="z_34ECyeGNI" data-youtube-id-en="pCFZZrPZZVc" data-video-title-fr="Film institutionnel" data-video-title-en="Corporate film" data-video-desc-fr="Découvrez le positionnement, l’expertise et l’accompagnement industriel d’IM Energie." data-video-desc-en="Discover IM Energie's positioning, expertise and industrial project support." aria-label="Ouvrir le film institutionnel IM Energie">
+      <span class="imex-youtube-thumb"><span class="imex-video-play">▶</span><em>IM ENERGIE</em></span>
+      <span class="imex-youtube-meta"><strong>Film institutionnel</strong><small>Positionnement, expertise et accompagnement industriel.</small></span>
+    </button>
+    <button class="imex-video-item imex-youtube-card" type="button" data-youtube-id-fr="Hvp-CJtxe6k" data-youtube-id-en="NY_XZ3z0Kcs" data-video-title-fr="Production industrielle" data-video-title-en="Industrial production" data-video-desc-fr="Coordination technique, suivi de production et accompagnement du projet." data-video-desc-en="Technical coordination, production monitoring and project support." aria-label="Ouvrir la vidéo production industrielle">
+      <span class="imex-youtube-thumb" style="--thumb:url('content/expertise/images/industrial-collaboration-cover.webp?v=557')"><span class="imex-video-play">▶</span><em>PROJET</em></span>
+      <span class="imex-youtube-meta"><strong>Production industrielle</strong><small>Coordination technique et suivi de production.</small></span>
+    </button>
+    <button class="imex-video-item imex-youtube-card" type="button" data-youtube-id-fr="_9aB-hIC96k" data-youtube-id-en="zh-JrBjiQC0" data-video-title-fr="Contrôle et essais FAT" data-video-title-en="FAT inspection and testing" data-video-desc-fr="Validation usine, inspection technique et contrôle qualité avant expédition." data-video-desc-en="Factory validation, technical inspection and quality control before shipment." aria-label="Ouvrir la vidéo contrôle et essais FAT">
+      <span class="imex-youtube-thumb" style="--thumb:url('content/expertise/images/fat-testing-cover.webp?v=557')"><span class="imex-video-play">▶</span><em>FAT</em></span>
+      <span class="imex-youtube-meta"><strong>Contrôle et essais FAT</strong><small>Validation usine, inspection technique et contrôle qualité.</small></span>
+    </button>
+    <button class="imex-video-item imex-youtube-card" type="button" data-youtube-id-fr="FLzHDT7M-Sg" data-youtube-id-en="UqH88fTvN20" data-video-title-fr="Préparation à l’expédition" data-video-title-en="Shipment preparation" data-video-desc-fr="Protection, mise en caisse, identification et préparation logistique avant expédition." data-video-desc-en="Protection, crating, identification and logistics preparation before shipment." aria-label="Ouvrir la vidéo préparation à l’expédition">
+      <span class="imex-youtube-thumb" style="--thumb:url('content/expertise/images/shipment-cover.webp?v=582')"><span class="imex-video-play">▶</span><em>EXPÉDITION</em></span>
+      <span class="imex-youtube-meta"><strong>Préparation à l’expédition</strong><small>Protection, mise en caisse et préparation logistique.</small></span>
+    </button>
+  </div>
+</section>
+<div class="imex-video-modal" aria-hidden="true" role="dialog" aria-label="Lecteur vidéo">
+  <div class="imex-video-modal-backdrop" data-video-close></div>
+  <div class="imex-video-modal-box" role="document">
+    <button class="imex-video-close" type="button" data-video-close aria-label="Fermer la vidéo">×</button>
+    <div class="imex-video-frame" data-video-frame>
+      <div class="imex-video-placeholder">Vidéo YouTube à intégrer</div>
+    </div>
+    <div class="imex-video-info"><h3 data-video-modal-title>Vidéo</h3><p data-video-modal-desc></p></div>
+  </div>
+</div>
+</main>
+<footer class="ime-premium-footer">
+<div class="ime-premium-footer-inner">
+<div class="ime-premium-footer-top">
+<div class="ime-premium-brand">
+<img class="ime-premium-logo-img" src="content/commun/images/logo/im-logo-blue.webp" alt="IM Logo">
+<div>
+<h3>Invest Mentor Energie</h3>
+<p>Systèmes énergétiques industriels · Coordination technique · Support infrastructure</p>
+</div>
+</div>
+<a class="ime-premium-footer-cta" href="contact.html#contact-form">Discuter d’un projet</a>
+</div>
+<div class="ime-premium-footer-links">
+<div>
+<h4>Navigation</h4>
+<a href="index.html">Accueil</a>
+<a href="solutions.html">Solutions</a>
+<a href="expertise.html">Expertise</a>
+<a href="projects.html">Projets</a>
+<a href="contact.html">Contact</a>
+</div>
+<div>
+<h4>Solutions</h4>
+<a href="catalogue.html?category=ups">UPS industriels</a>
+<a href="catalogue.html?category=rectifier">Redresseurs & AC/DC</a>
+<a href="catalogue.html?category=charger">Chargeurs batteries</a>
+<a href="catalogue.html?category=bess">BESS</a>
+<a href="catalogue.html?category=ev">Recharge EV</a>
+<a href="catalogue.html?category=custom">Systèmes sur mesure</a>
+</div>
+<div>
+<h4>Accès technique</h4>
+<a href="catalogue.html">Catalogue technique</a>
+<a href="contact.html#contact-form">Demander une revue technique</a>
+<a href="projects.html">Références industrielles</a>
+<a href="expertise.html">Approche engineering</a>
+</div>
+<div>
+<h4>Contact</h4>
+<a href="mailto:contact@im-energie.com" data-ime-link="email">contact@im-energie.com</a>
+<a href="tel:+905428911255" data-ime-link="phoneTR">+90 542 891 12 55</a>
+<a href="tel:+2250779922982" data-ime-link="phoneCI">+225 077 992 29 82</a>
+<a href="contact.html">Envoyer une demande</a>
+</div>
+</div>
+<div class="ime-premium-footer-bottom">
+<span>© Invest Mentor Energie</span>
+<span>Turquie · Afrique · Moyen-Orient · Projets internationaux</span>
+</div>
+</div>
+<div class="ime-social-links">
+<a href="https://www.facebook.com/Investmentorenergie" data-ime-link="facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>
+<a href="https://www.linkedin.com/showcase/invest-mentor-energies/" data-ime-link="linkedin" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">in</a>
+<a href="https://www.instagram.com/invest.mentor/" data-ime-link="instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">ig</a>
+</div>
+</footer>
+<div class="ime-global-search" hidden>
+<div class="ime-global-search-backdrop"></div>
+<div class="ime-global-search-panel" role="dialog" aria-modal="true" aria-label="Recherche globale">
+<div class="ime-global-search-head">
+<div>
+<span>RECHERCHE GLOBALE</span>
+<strong>Produits, projets, solutions et contenus</strong>
+</div>
+<button type="button" class="ime-search-close" aria-label="Fermer">×</button>
+</div>
+<div class="ime-global-search-input">
+<span>⌕</span>
+<input id="imeGlobalSearchInput" type="search" placeholder="Rechercher UPS, batteries, Oil & Gas, projet, BESS...">
+</div>
+<div class="ime-global-search-results" id="imeGlobalSearchResults"></div>
+</div>
+</div>
+<div class="ime-ai-widget lancinet-robot-widget" data-ime-ai-widget>
+<button class="ime-ai-toggle lancinet-robot-toggle" type="button" aria-label="Lancinet" aria-expanded="false">
+<img src="content/commun/images/lancinet/lancinet-robot.webp" alt="Lancinet" class="lancinet-robot-head-img">
+</button>
+<div class="ime-ai-panel" aria-hidden="true">
+<div class="ime-ai-panel-header">
+<div class="ime-ai-avatar">
+<img src="content/commun/images/lancinet/lancinet-robot.webp" alt="Lancinet" class="lancinet-panel-robot-img">
+</div>
+<div>
+<strong>Lancinet</strong>
+<span>Conseiller technico-commercial IM Energie</span>
+</div>
+<button class="ime-ai-close" type="button" aria-label="Fermer">×</button>
+</div>
+<div class="ime-ai-body">
+<div class="ime-ai-msg">
+Bonjour et bienvenue chez <strong>IM Energie</strong>.<br><br>Je suis <strong>Lancinet</strong>, votre conseiller technico-commercial.<br><br>Je peux vous accompagner concernant :<br><br>• nos solutions énergétiques<br>• vos projets industriels<br>• les devis et offres<br>• les partenariats et collaborations<br><br>Comment puis-je vous aider aujourd’hui ?
+</div>
+</div>
+<div class="ime-ai-quick">
+<button type="button" data-ai-choice="catalogue">Catalogue</button>
+<button type="button" data-ai-choice="project">Projet</button>
+<button type="button" data-ai-choice="partnership">Partenariat</button>
+<button type="button" data-ai-choice="expert">Expert</button>
+</div>
+<div class="ime-ai-input-row">
+<input type="text" class="ime-ai-input" placeholder="Écrivez votre message...">
+<button type="button" class="ime-ai-send">→</button>
+</div>
+</div>
+</div>
+<script src="js/company-config.js"></script>
+<script src="assets/js/supabase-config.js?v=390"></script>
+<script src="js/nav-dropdown.js?v=5441"></script>
+<script src="js/ime-translations.js?v=552"></script>
+<script src="global-search.js?v=552"></script>
+<script src="js/ime-leads.js?v=552"></script>
+<script src="js/lancinet.config.js?v=569"></script>
+<script src="js/lancinet.engine.js?v=569"></script>
+<script src="js/lancinet.js?v=569"></script>
+<script src="js/expertise-youtube-config.js?v=350"></script>
+<script src="js/expertise.js?v=350"></script>
+<style id="v348-modal-backdrop-clean-fix">
+.imex-video-modal{
+  background:rgba(190,205,226,.28)!important;
+  backdrop-filter:blur(14px) saturate(118%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(118%)!important;
+}
+.imex-video-modal-backdrop{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.imex-video-modal-backdrop::before,.imex-video-modal-backdrop::after{
+  content:none!important;
+  display:none!important;
+}
+.imex-video-modal-box{
+  z-index:1!important;
+  background:linear-gradient(180deg,rgba(35,70,112,.76),rgba(9,37,78,.70))!important;
+  box-shadow:0 22px 58px rgba(7,18,42,.28),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+.imex-video-frame{
+  box-shadow:none!important;
+}
+</style>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "page": "index.html",
+  "images": [
+    "images/hero-principal.webp",
+    "images/solution-ups.webp",
+    "images/solution-onduleurs.webp",
+    "images/solution-batteries.webp",
+    "images/solution-accessoires-pieces.webp",
+    "images/partenaires/partenaire-01.png",
+    "images/partenaires/partenaire-02.png",
+    "images/partenaires/partenaire-03.png",
+    "images/partenaires/partenaire-04.png",
+    "images/partenaires/partenaire-05.png",
+    "images/partenaires/partenaire-06.png"
+  ],
+  "documents": [
+    "documents/profil-entreprise.pdf",
+    "documents/profil-entreprise-fr.pdf",
+    "documents/profil-entreprise-en.pdf",
+    "documents/catalogue-solutions.pdf",
+    "documents/guide-ups-batteries.pdf"
+  ]
+}
