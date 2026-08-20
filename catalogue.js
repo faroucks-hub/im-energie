@@ -1338,13 +1338,14 @@ function imeCatalogueBadgeHtml(product){
 async function imeSyncCatalogueBadges(){
   const config = window.IME_SUPABASE || {};
   if(!config.url || !config.anonKey) return;
-  const table = config.catalogueProductsTable || "catalogue_products";
-  const endpoint = `${String(config.url).replace(/\/$/, "")}/rest/v1/${table}?select=model,slug,status,is_published`;
+  const endpoint = `${String(config.url).replace(/\/$/, "")}/rest/v1/rpc/get_public_catalogue_states`;
   try{
     const response = await fetch(endpoint, {
+      method: "POST",
       headers: {
         apikey: config.anonKey,
         Authorization: `Bearer ${config.anonKey}`,
+        "Content-Type": "application/json",
         Accept: "application/json"
       },
       cache: "no-store"
@@ -1381,7 +1382,9 @@ function renderProducts(){
    battery:document.getElementById("batteryFilter")?.value||"all",
    power:document.getElementById("powerFilter")?.value||"all"
  };
- const filtered=IME_PRODUCTS.filter(p=>productMatchesSelect(p, filters));
+ const filtered=IME_PRODUCTS
+   .filter(p=>p.crmPublished !== false)
+   .filter(p=>productMatchesSelect(p, filters));
  window.currentFilteredProducts = filtered;
  const result=document.getElementById("resultCount");
  if(result){
