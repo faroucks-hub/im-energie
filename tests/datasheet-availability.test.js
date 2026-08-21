@@ -12,8 +12,8 @@ assert(!catalogue.includes('else{imeGeneratePdf(p);}'));
 assert(catalogue.includes('content/catalogue/documents/elite-pro-series-fr.pdf'));
 assert(catalogue.includes('Ce document n’est pas disponible dans cette langue. Veuillez contacter IM Énergie.'));
 assert(catalogue.includes('This document is not available in English. Please contact IM Energie.'));
-assert(home.includes('data-ime-fr="content/accueil/documents/catalogue-general-fr.pdf" data-ime-en=""'));
-assert(home.includes('data-ime-fr="content/accueil/documents/catalogue-commercial-fr.pdf" data-ime-en=""'));
+assert(home.includes('data-ime-fr="content/accueil/documents/catalogue-general-fr.pdf" data-ime-en="content/accueil/documents/catalogue-general-en.pdf"'));
+assert(home.includes('data-ime-fr="content/accueil/documents/catalogue-commercial-fr.pdf" data-ime-en="content/accueil/documents/catalogue-commercial-en.pdf"'));
 assert(homeJs.includes("function applyHomeDocuments(lang)"));
 assert(homeJs.includes("link.classList.add('is-unavailable')"));
 
