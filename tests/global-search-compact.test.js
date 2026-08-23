@@ -4,7 +4,7 @@ const fs = require("fs");
 const pages = ["index", "about", "solutions", "expertise", "projects", "catalogue", "contact"];
 pages.forEach((page) => {
   const html = fs.readFileSync(page + ".html", "utf8");
-  assert.strictEqual((html.match(/global-search\.js\?v=527/g) || []).length, 1);
+  assert.strictEqual((html.match(/global-search\.js\?v=552/g) || []).length, 1);
 });
 
 const source = fs.readFileSync("global-search.js", "utf8");
@@ -20,4 +20,4 @@ const css = fs.readFileSync("css/components/search-compact.css", "utf8");
 assert(css.includes(".ime-global-search-head{display:none}"));
 assert(css.includes(".ime-global-search-results[hidden]{display:none}"));
 
-console.log("Global search compact V527: tests OK");
+console.log("Global search compact V552: tests OK");

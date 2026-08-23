@@ -31,6 +31,8 @@ window.IME_TRANSLATIONS_FULL = {
   "Découvrir nos solutions": "Explore our solutions",
   "Discuter de votre projet": "Discuss your project",
   "Années d’expérience": "Years of experience",
+  "Années d’expérience cumulée": "Years of combined experience",
+  "Pays couverts": "Countries covered",
   "Projets livrés": "Projects delivered",
   "Partenaires techniques": "Technical partners",
   "Support technique": "Technical support",
