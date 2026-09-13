@@ -26,7 +26,7 @@ html body .nav{position:sticky!important;top:var(--ime-topbar-height,32px)!impor
 /* === IME WhatsApp flottant - V589 === */
 .ime-floating-whatsapp{
   position:fixed;
-  right:18px;
+  right:38px;
   bottom:104px;
   z-index:9996;
   display:flex;
@@ -94,8 +94,8 @@ html body .nav{position:sticky!important;top:var(--ime-topbar-height,32px)!impor
 
 @media (max-width:768px){
   .ime-floating-whatsapp{
-    right:14px;
-    bottom:92px;
+    right:22px;
+    bottom:82px;
   }
 
   .ime-floating-whatsapp__link{

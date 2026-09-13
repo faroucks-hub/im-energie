@@ -92,8 +92,8 @@ window.IME_CONFIG = {
       }, 250);
     });
 
-    wrapper.appendChild(close);
     wrapper.appendChild(link);
+    wrapper.appendChild(close);
     document.body.appendChild(wrapper);
 
     function updateVisibility(){
