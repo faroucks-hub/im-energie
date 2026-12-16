@@ -139,6 +139,62 @@
       power: powerMatch ? powerMatch[1].replace(",", ".") + " " + powerMatch[2].toUpperCase() : null
     };
   }
+  function commercialQuestion(value) {
+    var input = normalized(value);
+    return /\b(prix|tarif|budget|price|cost|eur|usd)\b/.test(input) &&
+      /\b(delai|livraison|livrer|delivery|lead time)\b/.test(input);
+  }
+  function projectFields(data, value) {
+    var order = orderDetails(value);
+    if (order && order.product) data.productFamily = order.product;
+    if (order && order.quantity) data.quantity = order.quantity;
+    if (order && order.power && (order.product || /\bpuissance\b/i.test(value))) data.power = order.power;
+    var patterns = {
+      voltage: /\b\d+(?:[.,]\d+)?\s*(?:kV|Vac|Vdc|V)\b(?:\s+(?:triphasé|monophasé|three.phase|single.phase))?/i,
+      frequency: /\b\d+(?:[.,]\d+)?\s*Hz\b/i,
+      redundancy: /\bN\s*\+\s*\d+\b/i,
+      protection: /\bIP\s*\d{2}\b/i,
+      application: /\b(?:pour|for)\s+((?:protéger|alimenter|une?\s+(?:usine|site)|a\s+(?:plant|factory)|protect|power)[^,.!?]*?)(?=\s+à\s+[A-Z]|[,!.?]|$)/i,
+      communication: /\bModbus\s+(?:TCP(?:\/IP)?|RTU)|\bRS[- ]?485\b/i,
+      autonomy: /\b\d+(?:[.,]\d+)?\s*(?:minutes?|min|heures?|hours?|h)\b(?:\s+(?:à|at)\s+\d+(?:[.,]\d+)?\s*kW\b)?/i,
+      destination: /\b(?:destination|livraison\s+à|delivery\s+to)\s*[: ]\s*([^,.!?]+?)(?=\s+(?:sous|dans|under|within)\b|[,!.?]|$)/i,
+      budget: /\b\d[\d ]*(?:[.,]\d+)?\s*(?:EUR|USD|XOF)\b/i,
+      deadline: /\b(?:sous|dans|under|within|délai de|lead time of)\s+(\d+\s*(?:jours?|semaines?|days?|weeks?))\b/i
+    };
+    var found = false;
+    Object.keys(patterns).forEach(function (key) {
+      var match = value.match(patterns[key]);
+      if (match) { data[key] = clean(match[1] || match[0]); found = true; }
+    });
+    var place = countryFrom(value);
+    if (place && !place.ambiguous && place.name) {
+      data.country = place.name;
+      data.country_code = place.code || "";
+      data.location_confidence = place.confidence;
+    }
+    return found || Boolean(order && order.product);
+  }
+  function groupedContact(data, value) {
+    var address = value.match(/[^\s,;:<>@]+@[^\s,;:<>@]+\.[a-z]{2,}\b/i);
+    if (!address || !email(address[0])) return;
+    data.email = address[0];
+    var company = value.match(/\b(?:société|company|organisation|organization)\s*[: ]\s*(?:fictive\s+)?([^,;.]+)(?=[,;.]|$)/i);
+    var name = value.match(/\b(?:contact|nom|name)\s*[: ]\s*([^,;.@]+)(?=[,;.]|$)/i);
+    if (company) data.company = clean(company[1]);
+    if (name) data.name = clean(name[1]);
+    if (/\b(non communiqué|not provided|no phone)\b/i.test(value)) data.phone = "Non communiqué";
+  }
+  function projectSummary(data, english) {
+    return [
+      [english ? "Equipment" : "Équipement", [data.quantity, data.productFamily, data.power, data.redundancy].filter(Boolean).join(" · ")],
+      [english ? "Electrical specifications" : "Caractéristiques électriques", [data.voltage, data.frequency, data.protection, data.communication].filter(Boolean).join(" · ")],
+      [english ? "Application" : "Application", data.application],
+      [english ? "Runtime" : "Autonomie", data.autonomy],
+      [english ? "Destination" : "Destination", data.destination],
+      [english ? "Requested budget, to be confirmed" : "Budget demandé, à confirmer", data.budget],
+      [english ? "Requested lead time, to be confirmed" : "Délai demandé, à confirmer", data.deadline]
+    ].filter(function (row) { return row[1]; }).map(function (row) { return row.join(" : "); }).join("\n");
+  }
   function distance(a, b) {
     var row = Array.from({ length: b.length + 1 }, function (_, i) { return i; });
     for (var i = 1; i <= a.length; i += 1) {
@@ -258,9 +314,9 @@
   };
   Engine.prototype.reviewText = function () {
     var d = this.state.data || {}, english = this.state.locale === "en";
-    var technical = [d.specificationKnown, d.specification].filter(Boolean).join(" · ");
+    var technical = [projectSummary(d, english) || d.specificationKnown, d.specification].filter(Boolean).join("\n");
     var rows = [
-      [english ? "Request" : "Demande", d.need || d.scope],
+      [english ? "Request" : "Demande", d.projectContext || d.need || d.scope],
       [english ? "Technical information" : "Informations techniques", technical],
       [english ? "Company" : "Société", d.company],
       [english ? "Country" : "Pays", d.country],
@@ -275,6 +331,13 @@
   Engine.prototype.enterReview = function () {
     this.state.step = "review"; this.touch();
     return { text: this.reviewText(), options: this.options(), review: true };
+  };
+  Engine.prototype.advance = function (after) {
+    var flow = FLOW[this.state.scenario], data = this.state.data;
+    this.state.step = flow.slice(flow.indexOf(after) + 1).find(function (step) { return !data[step]; });
+    if (!this.state.step) return this.enterReview();
+    this.touch();
+    return { text: this.prompt(), options: this.options() };
   };
   Engine.prototype.start = function (scenario) {
     if (!FLOW[scenario]) return { text: this.copy().unavailable, options: this.options() };
@@ -317,13 +380,23 @@
   };
   Engine.prototype.route = function (value) {
     var raw = clean(value), valueNorm = normalized(raw), c = this.copy();
-    if (valueNorm === "expert" && this.state.data && this.state.data.pendingNeed) {
-      var pendingNeed = this.state.data.pendingNeed;
+    if (valueNorm === "expert" && this.state.data.pendingNeed) {
+      var pending = this.state.data;
       this.start("expert");
-      this.state.data.need = pendingNeed;
-      this.state.step = "country";
-      this.touch();
-      return { text: (this.state.locale === "en" ? "I’ll prepare this request for the appropriate IM Energie representative." : "Je vais préparer cette demande pour le responsable IM Énergie concerné.") + " " + this.prompt(), options: this.options() };
+      this.state.data = Object.assign({}, pending, { scenario: "expert", need: pending.pendingNeed });
+      delete this.state.data.pendingNeed;
+      return this.advance("need");
+    }
+    if (this.state.data.pendingNeed && /\b(correction|corriger|instead|rather|inchang[eé])\b/i.test(raw)) {
+      projectFields(this.state.data, raw);
+      groupedContact(this.state.data, raw);
+      return { text: this.state.locale === "en" ? "I have updated the request. Would you like to speak with an expert?" : "J’ai mis à jour les éléments de votre demande. Souhaitez-vous parler à un expert ?", options: this.expertOptions() };
+    }
+    if (productMention(raw) && commercialQuestion(raw)) {
+      this.state.data.pendingNeed = raw;
+      this.state.data.projectContext = this.state.locale === "en" ? "Industrial equipment quotation" : "Demande de devis pour un équipement industriel";
+      projectFields(this.state.data, raw);
+      return { text: this.state.locale === "en" ? "The requested price and delivery date require confirmation by our team. I can forward the requirements you provided." : "L’équipe doit confirmer le prix et le délai de livraison demandés. Je peux lui transmettre les exigences déjà communiquées.", options: this.expertOptions() };
     }
     if (FLOW[valueNorm]) return this.start(valueNorm);
     var explicitQuote = /\b(je veux|je souhaite|nous souhaitons|je voudrais|nous voudrions|obtenir|recevoir|faire|etablir|demande de|request a|get a|need a|want a|would like a)\b.*\b(devis|offre commerciale|quotation|quote)\b/.test(valueNorm);
@@ -334,13 +407,8 @@
     if (explicitQuote || (productMention(valueNorm) && !nonProjectIntent && /\b(cherche|cherchons|recherche|recherchons|besoin|avons besoin|voudrais|voudrions|souhaite|souhaitons|souhaiterais|souhaiterions|want|need|looking for|would like)\b/.test(valueNorm))) {
       this.start("project");
       this.state.data.need = raw;
-      var requestedOrder = orderDetails(raw);
-      if (requestedOrder) {
-        if (requestedOrder.product) this.state.data.productFamily = requestedOrder.product;
-        if (requestedOrder.quantity) this.state.data.quantity = requestedOrder.quantity;
-        if (requestedOrder.power) this.state.data.power = requestedOrder.power;
-        this.state.data.specificationKnown = [requestedOrder.quantity ? requestedOrder.quantity + " " + (requestedOrder.product || "unit(s)") : requestedOrder.product, requestedOrder.power].filter(Boolean).join(" · ");
-      }
+      projectFields(this.state.data, raw);
+      groupedContact(this.state.data, raw);
       this.state.step = "specification";
       this.touch();
       return { text: this.prompt(), options: this.options() };
@@ -366,13 +434,8 @@
     if (productMention(valueNorm) || /\b(projet|devis|quote|besoin|cherche|need|looking)\b/.test(valueNorm)) {
       this.start("project");
       this.state.data.need = raw;
-      var order = orderDetails(raw);
-      if (order) {
-        if (order.product) this.state.data.productFamily = order.product;
-        if (order.quantity) this.state.data.quantity = order.quantity;
-        if (order.power) this.state.data.power = order.power;
-        this.state.data.specificationKnown = [order.quantity ? order.quantity + " " + (order.product || "unit(s)") : order.product, order.power].filter(Boolean).join(" · ");
-      }
+      projectFields(this.state.data, raw);
+      groupedContact(this.state.data, raw);
       this.state.step = "specification";
       this.touch();
       return { text: this.prompt(), options: this.options() };
@@ -397,7 +460,14 @@
     else if (/\b(parler a|contacter|joindre|expert|commercial|call|contact|sales)\b/.test(valueNorm)) target = "expert";
     else if (/\b(voir|consulter|ouvrir)\b/.test(valueNorm) && /\b(catalogue|solutions?|produits?)\b/.test(valueNorm)) target = "catalogue";
     else if (/\b(devis|quotation|quote|projet precis|specific project)\b/.test(valueNorm)) target = "project";
-    if (target && target !== current) return this.start(target);
+    if (target && target !== current) {
+      if (target === "expert" && this.state.data.need) {
+        this.state.scenario = "expert";
+        this.state.data.scenario = "expert";
+        return this.advance("need");
+      }
+      return this.start(target);
+    }
     return null;
   };
   Engine.prototype.accept = function (value) {
@@ -415,9 +485,18 @@
         this.state.data.technicalDocument = true;
         this.state.data.additionalInformation = this.state.locale === "en" ? "Additional document attached" : "Document complémentaire joint";
       } else {
-        this.state.data.additionalInformation = value;
+        if (!projectFields(this.state.data, value)) {
+          this.state.data.additionalInformation = [this.state.data.additionalInformation, value].filter(Boolean).join(" · ");
+        }
       }
       return this.enterReview();
+    }
+    if (this.state.step === "complete") return { text: this.state.sent ? c.complete : this.reviewText(), options: [] };
+    var contactStep = ["country", "company", "name", "email", "phone"].indexOf(this.state.step) >= 0;
+    if (contactStep && /@/.test(value) && !email(value)) {
+      var field = this.state.step;
+      groupedContact(this.state.data, value);
+      if (this.state.data[field]) return this.advance(field);
     }
     var switched = this.switchScenario(value);
     if (switched) return switched;
@@ -467,6 +546,10 @@
     if (["need", "application", "specification", "scope"].indexOf(step) >= 0 && value.length < 8) return { text: c.tooShort, options: [] };
     if (this.state.data[step] && this.state.data[step] === value) return { text: c.duplicate, options: [] };
     this.state.data[step] = value; this.touch();
+    if (["need", "specification"].indexOf(step) >= 0) {
+      projectFields(this.state.data, value);
+      groupedContact(this.state.data, value);
+    }
     var flow = FLOW[this.state.scenario], index = flow.indexOf(step);
     if (index === flow.length - 1) {
       if (this.state.scenario === "catalogue") {
@@ -480,7 +563,8 @@
       }
       return this.enterReview();
     }
-    this.state.step = flow[index + 1];
+    this.state.step = flow.slice(index + 1).find(function (next) { return !this.state.data[next]; }, this);
+    if (!this.state.step) return this.enterReview();
     var transitionText = noSpecification ? (this.state.locale === "en" ? "Understood. The IM Energie representative can review the missing information with you." : "D’accord. Le responsable IM Énergie pourra vérifier avec vous les informations manquantes.") : (c.transitions[this.state.step] || c.ack);
     return { text: transitionText + " " + this.prompt(), options: this.options() };
   };
@@ -489,10 +573,10 @@
     return {
       source: "Lancinet", score: this.state.step === "complete" ? 100 : 0,
       lead_type: d.scenario === "partnership" ? "Partnership" : d.scenario === "expert" ? "Expert request" : "Project",
-      project_type: d.scenario || "Lancinet", besoin: d.need || d.scope || "", famille: d.productFamily || "",
-      precision: [d.application, d.specification, d.partnershipType].filter(Boolean).join(" — "), company: d.company || "", country: d.country || "",
+      project_type: d.scenario || "Lancinet", besoin: d.projectContext || d.need || d.scope || "", famille: d.productFamily || "",
+      precision: [projectSummary(d, this.state.locale === "en"), d.application, d.specification, d.partnershipType].filter(Boolean).join(" — "), company: d.company || "", country: d.country || "",
       name: d.name || "", email: d.email || "", phone: d.phone || "",
-      message: Object.keys(d).filter(function (k) { return k !== "scenario"; }).map(function (k) { return k + ": " + d[k]; }).join("\n")
+      message: this.reviewText()
     };
   };
   Engine.prototype.pauseIfNeeded = function () {
