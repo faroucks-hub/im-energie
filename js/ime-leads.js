@@ -245,10 +245,12 @@
       throw new Error(msg);
     }
     // json attendu : { status:'ok'|'duplicate'|'rejected', reason?, score? }
-    if(json && json.status === 'rejected'){
-      throw new Error('Lead refusé (' + (json.reason || 'invalide') + ').');
+    if (!json || (json.status !== 'ok' && json.status !== 'duplicate')) {
+      throw new Error(json && json.status === 'rejected'
+        ? 'Lead refusé (' + (json.reason || 'invalide') + ').'
+        : 'Confirmation du CRM manquante.');
     }
-    return json || { status:'ok' };
+    return json;
   }
 
   async function uploadLancinetAttachments(files, reference){
@@ -471,14 +473,6 @@
     return score >= 70 && clean(data.company) && clean(data.name) && isValidEmail(data.email || '');
   }
 
-  function leadHash(text){ return btoa(unescape(encodeURIComponent(text))).slice(0, 80); }
-  function alreadySent(key){
-    try { var sent = JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}'); return !!sent[key]; } catch(e){ return false; }
-  }
-  function markSent(key){
-    try { var sent = JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}'); sent[key] = Date.now(); localStorage.setItem(CONFIG.storageKey, JSON.stringify(sent)); } catch(e){}
-  }
-
   async function captureLancinetMessage(userMessage, assistantReply, attachments){
     // V420: prevent CRM pollution from greetings, simple clicks, unclear/off-topic text,
     // or early qualification fragments. Store only qualified, usable Lancinet snapshots.
@@ -486,11 +480,6 @@
       ? window.LancinetIA.getLeadSnapshot()
       : null;
     if(!isUsableLancinetLead(snapshot)) return { ok:false, reason:'incomplete' };
-    var key = leadHash([snapshot.company, snapshot.name, snapshot.email, snapshot.project_type, location.pathname].join('|'));
-    // V500-SEC : la déduplication FAIT AUTORITÉ côté serveur (submit_lead).
-    // Ce contrôle localStorage ne sert plus que d'optimisation anti-double-clic
-    // (éviter un appel réseau redondant) — il n'est PLUS la garantie anti-doublon.
-    if(alreadySent(key)) return { ok:true, duplicate:true };
     var reference = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('lan-' + Date.now() + '-' + Math.random().toString(36).slice(2));
     var attachmentPaths = await uploadLancinetAttachments(attachments || [], reference);
     var data = {
@@ -515,8 +504,7 @@
     try {
       var res = await postLead(data);
       if(res && res.status === 'duplicate') return { ok:true, duplicate:true };
-      markSent(key);
-      return { ok:true, result:res, attachments:attachmentPaths };
+      return { ok:true, result:res, reference:reference, attachments:attachmentPaths };
     } catch(e) {
       // V500-SEC : ne plus AVALER l'erreur en silence. Au minimum, journaliser.
       console.warn('[IM Energie CRM] Échec d’envoi du lead Lancinet :', e && e.message);

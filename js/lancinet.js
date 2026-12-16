@@ -160,12 +160,13 @@
       if (!result.complete) push("assistant", result.text);
     }
     catch (_) { await wait(Math.max(0, minimumDelay - (Date.now() - startedAt))); result = { text: copy().error, options: [] }; push("system", result.text); }
-    save();
+    if (!result.complete) save();
     if (result.complete && root.IMELeadCapture && typeof root.IMELeadCapture.captureLancinetMessage === "function") {
       try {
         var delivery = await root.IMELeadCapture.captureLancinetMessage(value, result.text, pendingAttachments);
         if (!delivery || !delivery.ok) throw new Error("lead_not_sent");
-        engine.state.sent = true; pendingAttachments = []; push("assistant", copy().transmitted);
+        engine.state.sent = true; pendingAttachments = [];
+        push("assistant", copy().transmitted + (delivery.reference ? " " + (engine.state.locale === "en" ? "Reference: " : "Référence : ") + delivery.reference : ""));
       }
       catch (_) {
         engine.state.step = "review";
@@ -174,7 +175,7 @@
         push("system", copy().transmissionError);
       }
     }
-    else if (result.complete) { result.options = engine.expertOptions(); push("system", copy().transmissionError); }
+    else if (result.complete) { engine.state.step = "review"; result.options = engine.retryOptions(); push("system", copy().transmissionError); }
     busy(widget, false); sync(result.options);
     var input = widget.querySelector(".ime-ai-input"); input.value = ""; input.focus();
   }
