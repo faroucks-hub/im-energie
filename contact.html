@@ -136,7 +136,8 @@ Une présence stratégique pour accompagner vos projets
 </div>
 </div>
 <div class="contact-v116-form-card">
-<h2>Envoyez-nous un message</h2>
+<h2>Faire relire mon besoin</h2>
+<p>Vous préparez un projet d’UPS industriel ou de redresseur 110/125 VDC ? Indiquez votre besoin, même si votre cahier des charges est encore en cours. Notre équipe pourra préciser les données utiles à la consultation.</p>
 <div class="contact-v116-mini-line"></div>
 <form class="contact-v116-form" id="contactForm">
 <div class="contact-v116-form-grid">
@@ -145,9 +146,9 @@ Une présence stratégique pour accompagner vos projets
 </div>
 <div class="contact-v116-form-grid">
 <label>Email <input type="email" name="email" placeholder="votre.email@exemple.com" autocomplete="email" required></label>
-<label>Téléphone
+<label>Téléphone (facultatif)
 <div class="contact-premium-phone">
-<select class="contact-premium-phone-code" name="phone_code" aria-label="Indicatif pays" required><option value="+225">🇨🇮 +225</option>
+<select class="contact-premium-phone-code" name="phone_code" aria-label="Indicatif pays"><option value="+225">🇨🇮 +225</option>
 <option value="+90">🇹🇷 +90</option>
 <option value="+33">🇫🇷 +33</option>
 <option value="+212">🇲🇦 +212</option>
@@ -219,12 +220,12 @@ Une présence stratégique pour accompagner vos projets
 <option value="+84">🇻🇳 +84</option>
 <option value="+62">🇮🇩 +62</option>
 <option value="+61">🇦🇺 +61</option></select>
-<input type="text" name="phone" placeholder="XXX XXX XX XX" inputmode="numeric" pattern="[0-9 ]{8,20}" autocomplete="tel-national" required minlength="8" maxlength="20">
+<input type="text" name="phone" placeholder="XXX XXX XX XX" inputmode="numeric" pattern="[0-9 ]{8,20}" autocomplete="tel-national" minlength="8" maxlength="20">
 </div>
 </label>
 </div>
 <div class="contact-v116-form-grid">
-<label>Pays <select name="country" required><option value="">Sélectionnez votre pays</option>
+<label>Pays (facultatif) <select name="country"><option value="">Sélectionnez votre pays</option>
 <option value="Afghanistan" data-code="+93">Afghanistan</option>
 <option value="Afrique du Sud" data-code="+27">Afrique du Sud</option>
 <option value="Albanie" data-code="+355">Albanie</option>
@@ -322,7 +323,7 @@ Une présence stratégique pour accompagner vos projets
 <option value="Zambie" data-code="+260">Zambie</option>
 <option value="Zimbabwe" data-code="+263">Zimbabwe</option>
 <option value="Autre" data-code="">Autre</option></select></label>
-<label>Type de projet <select name="project_type" required><option value="">Sélectionnez le type de projet</option>
+<label>Type de projet (facultatif) <select name="project_type"><option value="">Sélectionnez le type de projet</option>
 <option value="Project">Project</option>
 <option value="UPS industriel">UPS industriel</option>
 <option value="Redresseur / AC-DC">Redresseur / AC-DC</option>
@@ -335,7 +336,7 @@ Une présence stratégique pour accompagner vos projets
 <option value="Demande de devis">Demande de devis</option>
 <option value="Autre">Autre</option></select></label>
 </div>
-<label class="contact-message-field">Votre message <textarea id="contactMessage" name="message" placeholder="Décrivez votre projet, vos besoins, votre planning..." required minlength="100" maxlength="1500"></textarea></label>
+<label class="contact-message-field">Votre message <textarea id="contactMessage" name="message" placeholder="Ex. Revue d’un cahier des charges pour deux UPS de 20 kVA." required minlength="10" maxlength="1500"></textarea></label>
 <div class="contact-v149-file-upload contact-v397-upload-line" data-ime-upload-box>
 <label class="contact-file-label contact-v397-upload-link" for="fileAttachment">
 <span id="fileLabel">Ajouter vos fichiers</span>
@@ -343,7 +344,7 @@ Une présence stratégique pour accompagner vos projets
 </label>
 <input type="file" id="fileAttachment" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip" multiple style="display:none">
 <div class="contact-upload-list" id="fileAttachmentList" aria-live="polite"></div>
-<small>PDF, Word, Excel, image ou ZIP — maximum 150 Mo par fichier.</small>
+<small>PDF, Word, Excel, image ou ZIP. Jusqu’à 3 documents de 10 Mo chacun.</small>
 </div>
 <div class="contact-v116-submit-row">
 <small>Vos informations sont sécurisées et confidentielles.</small>
@@ -495,7 +496,7 @@ Bonjour et bienvenue chez <strong>IM Energie</strong>.<br><br>Je suis <strong>La
 <script src="js/nav-dropdown.js?v=5441"></script>
 <script src="js/ime-translations.js?v=552"></script>
 <script src="global-search.js?v=552"></script>
-<script src="js/ime-leads.js?v=552"></script>
+<script src="js/ime-leads.js?v=570"></script>
 <script src="js/lancinet.config.js?v=569"></script>
 <script src="js/lancinet.engine.js?v=569"></script>
 <script src="js/lancinet.js?v=569"></script>
@@ -507,6 +508,10 @@ var search = window.location.search || window.location.hash.replace(/^#[^?]*/, "
 var params = new URLSearchParams(search);
 var product = params.get("product") || params.get("project");
 var request = params.get("request");
+if(request === "review") {
+  var projectType = document.querySelector('select[name="project_type"]');
+  if(projectType) projectType.value = "Revue technique";
+}
 if(!product) return;
 var ta = document.getElementById("contactMessage");
 if(ta && !ta.value){
