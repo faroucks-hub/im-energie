@@ -6,9 +6,9 @@
     email: 'contact@im-energie.com',
     whatsapp: '905428911255',
     storageKey: 'ime_v389_leads_sent',
-    minChars: 100,
+    minChars: 10,
     maxChars: 1500,
-    maxFileBytes: 150 * 1024 * 1024
+    maxFileBytes: 10 * 1024 * 1024
   };
 
   function clean(v){ return (v || '').toString().trim(); }
@@ -21,10 +21,10 @@
   function messageCharError(value){
     var count = charCount(value);
     if(count < CONFIG.minChars){
-      return 'Votre message doit contenir au minimum ' + CONFIG.minChars + ' lettres. Actuellement : ' + count + ' lettres.';
+      return 'Votre message doit contenir au minimum ' + CONFIG.minChars + ' caractères. Actuellement : ' + count + ' caractères.';
     }
     if(count > CONFIG.maxChars){
-      return 'Votre message contient ' + count + ' lettres. La limite autorisée est de ' + CONFIG.maxChars + ' lettres.';
+      return 'Votre message contient ' + count + ' caractères. La limite autorisée est de ' + CONFIG.maxChars + ' caractères.';
     }
     return '';
   }
@@ -53,7 +53,7 @@
       company: clean(q('input[name="company"]', form)?.value) || getLabelValue(form, 'Société'),
       email: clean(q('input[name="email"]', form)?.value) || getLabelValue(form, 'Email'),
       phone_local: clean(phone && phone.value),
-      phone: (clean(phoneCode && phoneCode.value) + ' ' + clean(phone && phone.value)).trim(),
+      phone: phone && clean(phone.value) ? [clean(phoneCode && phoneCode.value), clean(phone.value)].filter(Boolean).join(' ') : '',
       country: clean(q('select[name="country"]', form)?.value) || getLabelValue(form, 'Pays'),
       project_type: clean(q('select[name="project_type"]', form)?.value) || getLabelValue(form, 'Type de projet'),
       message: clean(message && message.value),
@@ -116,17 +116,14 @@
     if(!data.company) return 'Veuillez renseigner le nom de votre société.';
     if(!data.email) return 'Veuillez renseigner votre adresse email.';
     if(!isValidEmail(data.email)) return 'Veuillez saisir une adresse e-mail valide.';
-    if(!data.phone_local) return 'Veuillez renseigner votre numéro de téléphone.';
-    if(!isValidPhoneLocal(data.phone_local)) return 'Veuillez saisir un numéro de téléphone valide : chiffres et espaces uniquement, entre 8 et 15 chiffres.';
-    if(!data.country) return 'Veuillez sélectionner votre pays.';
-    if(!data.project_type) return 'Veuillez sélectionner le type de projet.';
+    if(data.phone_local && !isValidPhoneLocal(data.phone_local)) return 'Veuillez saisir un numéro de téléphone valide : chiffres et espaces uniquement, entre 8 et 15 chiffres.';
     if(!data.message) return 'Veuillez décrire votre demande.';
     var charError = messageCharError(data.message);
     if(charError) return charError;
     if(data.attachments && data.attachments.length){
       for(var i=0;i<data.attachments.length;i++){
         if(data.attachments[i].size > CONFIG.maxFileBytes){
-          return 'Le fichier joint « ' + data.attachments[i].name + ' » dépasse la limite autorisée de 150 Mo.';
+          return 'Le fichier joint « ' + data.attachments[i].name + ' » dépasse la limite autorisée de 10 Mo.';
         }
       }
     }
@@ -164,13 +161,13 @@
 
     function update(){
       var count = charCount(ta.value);
-      counter.textContent = count + ' / ' + CONFIG.maxChars + ' lettres maximum — minimum ' + CONFIG.minChars + ' lettres';
+      counter.textContent = count + ' / ' + CONFIG.maxChars + ' caractères maximum — minimum ' + CONFIG.minChars + ' caractères';
       if(count > CONFIG.maxChars){
         counter.style.color = '#fecaca';
-        ta.setCustomValidity('Votre message dépasse la limite de ' + CONFIG.maxChars + ' lettres.');
+        ta.setCustomValidity('Votre message dépasse la limite de ' + CONFIG.maxChars + ' caractères.');
       } else if(count > 0 && count < CONFIG.minChars){
         counter.style.color = '#ffffff';
-        ta.setCustomValidity('Votre message doit contenir au minimum ' + CONFIG.minChars + ' lettres.');
+        ta.setCustomValidity('Votre message doit contenir au minimum ' + CONFIG.minChars + ' caractères.');
       } else {
         counter.style.color = '#ffffff';
         ta.setCustomValidity('');
@@ -291,11 +288,8 @@
     if(inputs[2]) inputs[2].type = 'email';
     var selects = all('select', form);
     // selects[0] is phone code. Next selects are country and project type.
-    if(selects[0]) selects[0].required = true;
     if(selects[1] && !selects[1].name) selects[1].name = 'country';
     if(selects[2] && !selects[2].name) selects[2].name = 'project_type';
-    if(selects[1]) selects[1].required = true;
-    if(selects[2]) selects[2].required = true;
     var emailInput = q('input[name="email"]', form);
     if(emailInput){
       emailInput.required = true;
@@ -310,7 +304,6 @@
     }
     var phoneInput = q('input[name="phone"]', form);
     if(phoneInput){
-      phoneInput.required = true;
       phoneInput.minLength = 8;
       phoneInput.maxLength = 20;
       phoneInput.inputMode = 'numeric';
@@ -336,6 +329,7 @@
       fileInput.setAttribute('data-max-file-size', String(CONFIG.maxFileBytes));
       fileInput.multiple = true;
       var selectedFiles = [];
+      form.addEventListener('reset', function(){ selectedFiles = []; });
       var label = q('#fileLabel', form) || q('#fileLabel');
       var list = q('#fileAttachmentList', form);
       var uploadLabel = q('label[for="fileAttachment"]', form);
@@ -398,7 +392,7 @@
         if(invalid){
           selectedFiles = selectedFiles.filter(function(file){ return file.size <= CONFIG.maxFileBytes; });
           syncFileInput();
-          fileInput.setCustomValidity('Le fichier joint « ' + invalid.name + ' » dépasse la limite autorisée de 150 Mo.');
+          fileInput.setCustomValidity('Le fichier joint « ' + invalid.name + ' » dépasse la limite autorisée de 10 Mo.');
         } else {
           syncFileInput();
           fileInput.setCustomValidity('');
@@ -408,18 +402,15 @@
       renderFiles();
     }
 
-    Array.prototype.forEach.call(form.querySelectorAll('input, select, textarea'), function(ctrl){
-      if(ctrl.type === 'file' || ctrl.type === 'hidden' || ctrl.type === 'submit' || ctrl.type === 'button' || ctrl.name === 'website') return;
-      ctrl.required = true;
-    });
-
     var hp = document.createElement('input');
     hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off';
     hp.style.position = 'absolute'; hp.style.left = '-9999px'; hp.style.opacity = '0';
     form.appendChild(hp);
 
+    var sending = false;
     form.addEventListener('submit', async function(e){
       e.preventDefault();
+      if(sending) return;
       var data = formData(form);
       var error = validate(data);
       if(error){
@@ -434,24 +425,35 @@
       var btn = q('button[type="submit"]', form);
       var old = btn ? btn.innerHTML : '';
       if(btn){ btn.disabled = true; btn.innerHTML = 'Envoi en cours...'; }
+      sending = true;
       try{
-        await postLead(data);
+        var reference = window.crypto.randomUUID();
+        var query = new URLSearchParams(location.search);
+        var attribution = ['utm_source', 'utm_medium', 'utm_campaign'].map(function(key){
+          var value = query.get(key) || '';
+          return /^[a-z0-9_-]{1,64}$/i.test(value) ? key + '=' + value : '';
+        }).filter(Boolean).join(' · ');
+        data.attachment_paths = await uploadLancinetAttachments(data.attachments, reference);
+        data.attachments = [];
+        data.message += '\n\nRéférence de demande : ' + reference;
+        if(attribution) data.message += '\nCampagne : ' + attribution;
+        var result = await postLead(data);
         setStatus(form, [
           '✓ Message envoyé avec succès.',
           '',
           'Merci pour votre confiance.',
           '',
-          'Nos équipes vous contacteront prochainement.'
+          'Nos équipes vous contacteront prochainement.',
+          result.status === 'ok' ? 'Référence : ' + reference : 'Cette demande a déjà été enregistrée.'
         ].join('\n'), true);
         form.reset();
-        if(typeof selectedFiles !== 'undefined') selectedFiles = [];
         var fileLabel = q('#fileLabel'); if(fileLabel) fileLabel.textContent = 'Ajouter vos fichiers';
         var fileList = q('#fileAttachmentList'); if(fileList) fileList.innerHTML = '<div class="contact-upload-empty"></div>';
         var fi = q('#fileAttachment'); if(fi) fi.value = '';
       }catch(err){
-        var detail = err && err.message ? ' Détail : ' + err.message : '';
-        setStatus(form, 'Le message n’a pas pu être envoyé au CRM.' + detail, false);
+        setStatus(form, 'L’envoi a échoué. Vous pouvez réessayer, ou contacter contact@im-energie.com.', false);
       }finally{
+        sending = false;
         if(btn){ btn.disabled = false; btn.innerHTML = old; }
       }
     });
