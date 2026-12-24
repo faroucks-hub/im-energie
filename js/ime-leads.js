@@ -139,6 +139,7 @@
       row.parentNode.insertBefore(box, row.nextSibling);
     }
     box.className = ok ? 'ime-lead-status ime-lead-status-ok' : 'ime-lead-status ime-lead-status-error';
+    box.setAttribute('role', ok ? 'status' : 'alert');
     box.textContent = message;
   }
 
@@ -424,7 +425,8 @@
       }
       var btn = q('button[type="submit"]', form);
       var old = btn ? btn.innerHTML : '';
-      if(btn){ btn.disabled = true; btn.innerHTML = 'Envoi en cours...'; }
+      var english = document.documentElement.lang === 'en';
+      if(btn){ btn.disabled = true; btn.textContent = english ? 'Sending…' : 'Envoi en cours…'; }
       sending = true;
       try{
         var reference = window.crypto.randomUUID();
@@ -438,20 +440,19 @@
         data.message += '\n\nRéférence de demande : ' + reference;
         if(attribution) data.message += '\nCampagne : ' + attribution;
         var result = await postLead(data);
-        setStatus(form, [
-          '✓ Message envoyé avec succès.',
-          '',
-          'Merci pour votre confiance.',
-          '',
-          'Nos équipes vous contacteront prochainement.',
-          result.status === 'ok' ? 'Référence : ' + reference : 'Cette demande a déjà été enregistrée.'
-        ].join('\n'), true);
+        var confirmation = english ? '✓ Your request was sent.' : '✓ Votre demande a bien été envoyée.';
+        var receipt = result.status === 'ok'
+          ? (english ? 'Reference: ' : 'Référence : ') + reference
+          : (english ? 'This request has already been recorded.' : 'Cette demande a déjà été enregistrée.');
+        setStatus(form, confirmation + '\n' + receipt, true);
         form.reset();
         var fileLabel = q('#fileLabel'); if(fileLabel) fileLabel.textContent = 'Ajouter vos fichiers';
         var fileList = q('#fileAttachmentList'); if(fileList) fileList.innerHTML = '<div class="contact-upload-empty"></div>';
         var fi = q('#fileAttachment'); if(fi) fi.value = '';
       }catch(err){
-        setStatus(form, 'L’envoi a échoué. Vous pouvez réessayer, ou contacter contact@im-energie.com.', false);
+        setStatus(form, english
+          ? 'Your request could not be sent. Please try again or contact contact@im-energie.com.'
+          : 'L’envoi a échoué. Vous pouvez réessayer, ou contacter contact@im-energie.com.', false);
       }finally{
         sending = false;
         if(btn){ btn.disabled = false; btn.innerHTML = old; }
