@@ -8,6 +8,8 @@ window.IME_TRANSLATIONS_FULL = {
   "EN": "EN",
   "Besoin de devis": "Request a quote",
   "Voir le catalogue complet": "View Complete Catalogue",
+  "Conversion DC/AC pour les charges alimentées depuis un réseau continu.": "DC-to-AC conversion for loads supplied from a DC network.",
+  "Demander un devis →": "Request a quote →",
   "UPS industriels": "Industrial UPS Systems",
   "Redresseurs & systèmes AC/DC": "Rectifiers & AC/DC Systems",
   "Redresseurs & AC/DC": "Rectifiers & AC/DC",
@@ -220,6 +222,13 @@ window.IME_TRANSLATIONS_FULL = {
   "Tchad": "Chad",
   "Maroc": "Morocco",
   "Envoyez-nous un message": "Send us a message",
+  "Faire relire mon besoin": "Request a technical review",
+  "Vous préparez un projet d’UPS industriel ou de redresseur 110/125 VDC ? Indiquez votre besoin, même si votre cahier des charges est encore en cours. Notre équipe pourra préciser les données utiles à la consultation.": "Planning an industrial UPS or a 110/125 VDC rectifier project? Tell us what you need, even if the specification is still in progress. Our team can help clarify the information needed for a quote.",
+  "Pays (facultatif)": "Country (optional)",
+  "Type de projet (facultatif)": "Project type (optional)",
+  "Ajouter vos fichiers": "Attach files",
+  "optionnel": "optional",
+  "PDF, Word, Excel, image ou ZIP. Jusqu’à 3 documents de 10 Mo chacun.": "PDF, Word, Excel, image or ZIP. Up to 3 files of 10 MB each.",
   "Nom complet": "Full name",
   "Société": "Company",
   "Pays": "Country",
@@ -776,6 +785,10 @@ window.IME_PLACEHOLDERS_FULL = {
     document.documentElement.lang = lang;
     walk(document.body || document.documentElement, lang);
     translateAttributes(lang);
+    document.querySelectorAll('a[data-ime-href-en]').forEach(function(link){
+      if(!link.__imeFrHref) link.__imeFrHref = link.getAttribute('href');
+      link.setAttribute('href', lang === 'en' ? link.dataset.imeHrefEn : link.__imeFrHref);
+    });
     setButtons(lang);
     busy = false;
   }
@@ -783,6 +796,8 @@ window.IME_PLACEHOLDERS_FULL = {
   document.addEventListener('DOMContentLoaded', function(){
     var lang = 'fr';
     try{ lang = localStorage.getItem('ime_lang') || 'fr'; }catch(e){}
+    var preferred = document.documentElement.dataset.imePageLang || new URLSearchParams(location.search).get('lang');
+    if(preferred === 'fr' || preferred === 'en') lang = preferred;
     apply(lang);
     document.querySelectorAll('.ime-lang-switch button').forEach(function(btn){
       btn.addEventListener('click', function(e){

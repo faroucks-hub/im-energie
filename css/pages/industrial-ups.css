@@ -1,0 +1,84 @@
+.industrial-ups {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.industrial-ups-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 18px 0 0;
+}
+.industrial-ups-toolbar a,
+.industrial-ups-details article a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.industrial-ups-hero,
+.industrial-ups-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: 34px 0;
+}
+.industrial-ups h1 {
+  margin: 0 0 16px;
+  color: var(--blue);
+  font-size: clamp(36px, 5vw, 62px);
+  line-height: 1.06;
+}
+.industrial-ups h2 {
+  margin: 0 0 12px;
+  color: var(--blue);
+  font-size: clamp(23px, 2.8vw, 32px);
+  line-height: 1.15;
+}
+.industrial-ups p,
+.industrial-ups li {
+  line-height: 1.65;
+}
+.industrial-ups-hero img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #f4f7fb;
+}
+.industrial-ups-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.industrial-ups-details {
+  align-items: start;
+}
+.industrial-ups-quote {
+  border-top: 1px solid var(--line);
+  margin-bottom: 38px;
+}
+.industrial-ups-quote ul {
+  padding-inline-start: 22px;
+  margin-bottom: 20px;
+}
+.industrial-ups-quote article {
+  background: #f4f7fb;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+.industrial-ups-quote article span {
+  display: block;
+  margin-bottom: 8px;
+}
+@media (max-width: 740px) {
+  .industrial-ups {
+    width: calc(100% - 32px);
+  }
+  .industrial-ups-hero,
+  .industrial-ups-details {
+    grid-template-columns: 1fr;
+    padding: 24px 0;
+  }
+}

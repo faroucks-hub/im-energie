@@ -494,9 +494,9 @@ Bonjour et bienvenue chez <strong>IM Energie</strong>.<br><br>Je suis <strong>La
 </div>
 </div>
 <script src="js/nav-dropdown.js?v=5441"></script>
-<script src="js/ime-translations.js?v=552"></script>
+<script src="js/ime-translations.js?v=590"></script>
 <script src="global-search.js?v=552"></script>
-<script src="js/ime-leads.js?v=570"></script>
+<script src="js/ime-leads.js?v=591"></script>
 <script src="js/lancinet.config.js?v=569"></script>
 <script src="js/lancinet.engine.js?v=569"></script>
 <script src="js/lancinet.js?v=569"></script>
@@ -508,16 +508,24 @@ var search = window.location.search || window.location.hash.replace(/^#[^?]*/, "
 var params = new URLSearchParams(search);
 var product = params.get("product") || params.get("project");
 var request = params.get("request");
-if(request === "review") {
-  var projectType = document.querySelector('select[name="project_type"]');
-  if(projectType) projectType.value = "Revue technique";
+var projectType = document.querySelector('select[name="project_type"]');
+if(projectType && request === "review") projectType.value = "Revue technique";
+if(projectType && request === "quote") projectType.value = "Demande de devis";
+if(projectType && request === "quote" && params.get("type") === "industrial-ups") {
+  projectType.value = "UPS industriel";
 }
 if(!product) return;
 var ta = document.getElementById("contactMessage");
 if(ta && !ta.value){
 var msg = "";
 if(request === "quote"){
-msg = "Bonjour,\n\nJe souhaite obtenir un devis pour le produit suivant :\n" + product + "\n\nMerci de me contacter pour discuter des détails.\n\nCordialement,";
+var lang = params.get("lang");
+if(!lang) {
+  try { lang = localStorage.getItem("ime_lang"); } catch(e) {}
+}
+msg = lang === "en"
+  ? "I would like a quotation for " + product + ".\n\nProject details:\n"
+  : "Je souhaite obtenir un devis pour " + product + ".\n\nDétails du projet :\n";
 } else if(request === "project"){
 msg = "Bonjour,\n\nJe souhaite discuter d'un projet similaire à :\n" + product + "\n\nMerci de me contacter.\n\nCordialement,";
 } else {
