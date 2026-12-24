@@ -15,6 +15,46 @@
   function q(sel, root){ return (root || document).querySelector(sel); }
   function all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function nowKey(){ return String(Date.now()); }
+  // Keep only the three existing campaign codes for navigation in this tab.
+  // No cookies, identifiers, external analytics or new CRM fields.
+  var CAMPAIGN_KEY = 'ime_campaign_v1';
+  var CAMPAIGN_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign'];
+  function validCampaignValues(values){
+    var safe = {};
+    CAMPAIGN_FIELDS.forEach(function(key){
+      var value = values && values[key];
+      if(typeof value === 'string' && /^[a-z0-9_-]{1,64}$/i.test(value)) safe[key] = value;
+    });
+    return safe;
+  }
+  function campaignAttribution(){
+    var query = new URLSearchParams(location.search || '');
+    var tagged = CAMPAIGN_FIELDS.some(function(key){ return query.has(key); });
+    var values = {};
+    if(tagged){
+      CAMPAIGN_FIELDS.forEach(function(key){ values[key] = query.get(key); });
+      values = validCampaignValues(values);
+      // A new campaign replaces the previous set; never mix campaigns.
+      try {
+        if(Object.keys(values).length) window.sessionStorage.setItem(CAMPAIGN_KEY, JSON.stringify(values));
+        else window.sessionStorage.removeItem(CAMPAIGN_KEY);
+      } catch(e) {} // Private browsing or disabled storage must not block a request.
+    } else {
+      try {
+        values = validCampaignValues(JSON.parse(window.sessionStorage.getItem(CAMPAIGN_KEY) || '{}'));
+      } catch(e) {}
+    }
+    return CAMPAIGN_FIELDS.filter(function(key){ return values[key]; }).map(function(key){
+      return key + '=' + values[key];
+    }).join(' · ');
+  }
+  // Capture on landing page even if the visitor goes elsewhere before contacting us.
+  // A missing URLSearchParams/storage implementation must never block lead intake.
+  function safeCampaignAttribution(){
+    try { return campaignAttribution(); } catch(e) { return ''; }
+  }
+  safeCampaignAttribution();
+
   function charCount(value){
     return clean(value).length;
   }
@@ -430,11 +470,7 @@
       sending = true;
       try{
         var reference = window.crypto.randomUUID();
-        var query = new URLSearchParams(location.search);
-        var attribution = ['utm_source', 'utm_medium', 'utm_campaign'].map(function(key){
-          var value = query.get(key) || '';
-          return /^[a-z0-9_-]{1,64}$/i.test(value) ? key + '=' + value : '';
-        }).filter(Boolean).join(' · ');
+        var attribution = safeCampaignAttribution();
         data.attachment_paths = await uploadLancinetAttachments(data.attachments, reference);
         data.attachments = [];
         data.message += '\n\nRéférence de demande : ' + reference;
@@ -504,6 +540,8 @@
     };
     data.attachment_paths = attachmentPaths;
     data.message += '\n\nRéférence de demande : ' + reference;
+    var attribution = safeCampaignAttribution();
+    if(attribution) data.message += '\nCampagne : ' + attribution;
     try {
       var res = await postLead(data);
       if(res && res.status === 'duplicate') return { ok:true, duplicate:true };

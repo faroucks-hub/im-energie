@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://im-energie.com/sitemap.xml
+Sitemap: https://www.im-energie.com/sitemap.xml
